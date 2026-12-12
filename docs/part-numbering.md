@@ -21,7 +21,7 @@ KZ-NNNNN
 - `KZ-` prefix followed by five decimal digits, zero-padded.
 - Assigned sequentially, starting at `KZ-00001`.
 - Written in uppercase in documentation, bills of materials, and markings.
-- Revisions are not part of the number. Revision notation is defined in the revision policy.
+- Revisions are not part of the number. Revision notation is defined in the [Revision Policy](revision-policy.md).
 
 ## Categories
 
@@ -66,7 +66,7 @@ Commercial SKUs are not engineering part numbers and follow a separate scheme. E
 
 ### New Part Number or New Revision
 
-A change that preserves interchangeability with all existing uses of an item is a revision of the same part number. A change that breaks interchangeability in any use requires a new part number. Detailed criteria are defined in the revision policy.
+A change that preserves interchangeability with all existing uses of an item is a revision of the same part number. A change that breaks interchangeability in any use requires a new part number. Detailed criteria are defined in the [Revision Policy](revision-policy.md).
 
 ## Part Registry
 
@@ -128,4 +128,5 @@ The record format will be validated automatically once a validation script is es
 ## Related Documentation
 
 - [Product Architecture](product-architecture.md)
+- [Revision Policy](revision-policy.md)
 - [Repository Structure](repository-structure.md)
