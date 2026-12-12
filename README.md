@@ -6,6 +6,7 @@ System architecture, engineering standards, subsystem integration, and product c
 
 - [Repository Structure](docs/repository-structure.md)
 - [Product Architecture](docs/product-architecture.md)
+- [Part Numbering](docs/part-numbering.md)
 
 ## Product Family
 

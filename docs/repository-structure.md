@@ -23,6 +23,8 @@ system/
 │   ├── revision-policy.md
 │   └── release-process.md
 ├── images/
+├── parts/
+│   └── kz-NNNNN.yaml
 ├── .gitmodules
 ├── .gitignore
 ├── CHANGELOG.md
@@ -64,6 +66,7 @@ Configuration identifiers are defined in [Product Architecture](product-architec
 | `docs/` | System-level engineering documentation and project-wide standards. |
 | `docs/interfaces/` | Interface specifications governing compatibility between subsystems. |
 | `images/` | System-level photographs, diagrams, and illustrations. |
+| `parts/` | Part registry: one YAML record per engineering part number. See [Part Numbering](part-numbering.md). |
 
 ## Engineering Documentation
 
