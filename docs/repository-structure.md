@@ -13,7 +13,7 @@ system/
 ├── zx-wespi/
 ├── sram/
 ├── configurations/
-│   ├── standard.yaml
+│   ├── classic.yaml
 │   └── enhanced.yaml
 ├── docs/
 │   ├── interfaces/
@@ -52,10 +52,10 @@ The `configurations/` directory contains machine-readable YAML manifests definin
 
 | File | Description |
 |---|---|
-| `standard.yaml` | Original KILOZED product configuration. |
-| `enhanced.yaml` | Planned KILOZED E product configuration. |
+| `classic.yaml` | KILOZED (Classic) product configuration. |
+| `enhanced.yaml` | KILOZED E (Enhanced) product configuration. Planned. |
 
-Configuration identifiers are provisional until formally established in the product architecture documentation. Shared components may be referenced by multiple configurations without duplicating their design files.
+Configuration identifiers are defined in [Product Architecture](product-architecture.md). Shared components may be referenced by multiple configurations without duplicating their design files.
 
 ## Supporting Directories
 

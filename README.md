@@ -9,19 +9,21 @@ System architecture, engineering standards, subsystem integration, and product c
 
 ## Product Family
 
-| Product   | Description                                                     |
-| --------- | --------------------------------------------------------------- |
-| KILOZED   | Original design based on the ZX81 / TS-1000 keyboard layout.    |
-| KILOZED E | Enhanced design featuring an expanded keyboard layout. Planned. |
+| Product   | Designation | Description                                            | Status             |
+| --------- | ----------- | ------------------------------------------------------ | ------------------ |
+| KILOZED   | Classic     | Preserves the original ZX81 / TS-1000 keyboard layout. | Active development |
+| KILOZED E | Enhanced    | Larger enclosure with an expanded keyboard layout.     | Planned            |
+
+Classic and Enhanced are distinct products with independent engineering baselines. See [Product Architecture](docs/product-architecture.md).
 
 ## Design Repositories
 
-| Repository                                          | Responsibility                                        |
-| --------------------------------------------------- | ----------------------------------------------------- |
-| [mechanical](https://github.com/KILOZED/mechanical) | Mechanical designs and additive manufacturing models. |
-| keyboard                                            | Keyboard subsystem designs.                           |
-| zx-wespi                                            | ZX-Wespi carrier board designs.                       |
-| sram                                                | SRAM expansion board designs.                         |
+| Repository                                          | Responsibility                                        | Status      |
+| --------------------------------------------------- | ----------------------------------------------------- | ----------- |
+| [mechanical](https://github.com/KILOZED/mechanical) | Mechanical designs and additive manufacturing models. | Established |
+| keyboard                                            | Keyboard subsystem designs.                           | Planned     |
+| zx-wespi                                            | ZX-Wespi carrier board designs.                       | Planned     |
+| sram                                                | SRAM expansion board designs.                         | Planned     |
 
 ## System Engineering
 
