@@ -1,0 +1,108 @@
+# Product Architecture
+
+## Purpose
+
+This document defines the product family, subsystem boundaries, design ownership, and system integration architecture of KILOZED, an open-source hardware reimagining of the Sinclair ZX81 and Timex Sinclair 1000 (TS-1000).
+
+## Product Family
+
+| Commercial Name | Internal Designation | Configuration Identifier | Development Status |
+|---|---|---|---|
+| KILOZED | Classic | `classic` | Active development |
+| KILOZED E | Enhanced | `enhanced` | Planned |
+
+### Classic
+
+Classic preserves the original ZX81 / TS-1000 keyboard layout while incorporating modern mechanical and electronic design and manufacturing techniques.
+
+### Enhanced
+
+Enhanced extends the original concept with a larger enclosure and expanded keyboard layout, including a conventional space bar, an enlarged Enter key, dual Shift keys, and potentially dedicated function keys. Detailed design requirements remain to be established.
+
+Classic and Enhanced are distinct product configurations, not successive revisions of the same product. Each maintains its own engineering baseline, compatibility requirements, and release history.
+
+## Design Repositories
+
+| Repository | Design Responsibility |
+|---|---|
+| `system` | Product architecture, system integration, engineering standards, product configurations, and system-level releases. |
+| `mechanical` | KILOZED-specific enclosure components, keyboard bezels, mechanical assemblies, and manufacturing models. |
+| `keyboard` | Keyboard PCB designs, electrical interconnections, keyboard assembly documentation, and compatibility specifications. |
+| `zx-wespi` | ZX-Wespi carrier board designs and associated documentation. |
+| `sram` | SRAM expansion board designs and associated documentation. |
+
+The `system` repository is the system-level design authority. Each component or subsystem repository is the design authority for the designs it maintains.
+
+The `.github` and `landing-page` repositories support the organization and website respectively and are outside the hardware configuration baseline.
+
+## Subsystem Boundaries
+
+### Mechanical
+
+The mechanical repository maintains the monobody case, keyboard bezel, top hatch, badge, and associated mechanical assemblies. Product-specific designs are maintained separately where required; common designs are maintained once and referenced by each compatible product configuration.
+
+### Keyboard
+
+The keyboard is an electromechanical subsystem comprising the PCB, key switches, keycaps, switch mounting structure, and electrical interconnections.
+
+The KILOZED-specific keyboard bezel belongs to the mechanical repository because it forms an integral interface with the enclosure. It is nevertheless a constituent component of the keyboard assembly and may be referenced by the keyboard assembly bill of materials.
+
+Keyboard PCB designs are intended to be usable independently of the KILOZED enclosure. Standalone switch plates developed independently of the enclosure may be maintained in the keyboard repository.
+
+### Electronic Expansion Subsystems
+
+The ZX-Wespi carrier and SRAM expansion designs are independently maintained subsystems. Their inclusion and compatibility are defined by the applicable product configuration.
+
+### External Assemblies and Purchased Components
+
+Original ZX81 and TS-1000 motherboards, purchased switches, keycaps, fasteners, threaded inserts, and other externally sourced items are identified in the applicable bills of materials. Their inclusion does not imply KILOZED design ownership.
+
+## Interface Management
+
+Interfaces between components and subsystems shall be documented to support independent development and controlled integration.
+
+| Interface | Principal Controlled Characteristics |
+|---|---|
+| Case / Keyboard Bezel | Opening dimensions, mating geometry, mounting locations, and retention. |
+| Keyboard Bezel / Keyboard PCB | PCB outline, switch center coordinates, mounting provisions, and clearances. |
+| Keyboard Bezel / Key Switches | Switch cutout geometry, plate thickness, and retention tolerances. |
+| Keyboard / Motherboard | Connector pinout, electrical characteristics, and keyboard matrix compatibility. |
+| Case / Top Hatch / Badge | Mating geometry, retention, and clearances. |
+| Case / Motherboard / Expansion Assemblies | Mounting geometry, physical envelopes, access, and clearances. |
+| Expansion Subsystems / Host Electronics | Electrical interfaces, connector definitions, and compatibility requirements. |
+
+System-level interface specifications are maintained in `system/docs/interfaces/`. Detailed design requirements may reside in the responsible design repository and be referenced by the system-level specification.
+
+## System Integration
+
+The system repository integrates independently maintained design repositories. The intended implementation uses Git submodules to reference exact repository commits and YAML configuration manifests to identify the components and revisions comprising each product configuration.
+
+The configuration manifests are maintained under `configurations/`:
+
+- `classic.yaml` — KILOZED product configuration.
+- `enhanced.yaml` — KILOZED E product configuration.
+
+A repository commit identifies a source baseline; a configuration manifest identifies the selected engineering designs within that baseline. Both are required to establish an unambiguous product configuration under the proposed integration approach.
+
+Subsystem repositories remain independently accessible and usable. Authoritative design files shall not be duplicated between repositories merely to represent assembly membership.
+
+## Component Identity and Product Baselines
+
+- Engineering part numbers shall be unique across the product family and independent of repository location.
+- Shared components retain their engineering identity across compatible product configurations.
+- Distinct, non-interchangeable product-specific designs receive separate engineering identities.
+- Component revisions are independent of product release versions.
+- Each product release identifies a reproducible set of compatible component designs and revisions.
+
+Detailed part numbering, revision, and release policies are established separately.
+
+## Architectural Status
+
+Classic is the current development configuration. Enhanced is planned; its detailed geometry, keyboard implementation, and compatibility with existing components have not yet been established.
+
+Shared components shall be identified through verified interface compatibility rather than assumed commonality. The Git submodule and configuration manifest implementation remains subject to validation during repository integration.
+
+## Related Documentation
+
+- [Repository Structure](repository-structure.md)
+- [Project License](../LICENSE)

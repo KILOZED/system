@@ -2,6 +2,11 @@
 
 System architecture, engineering standards, subsystem integration, and product configuration management for KILOZED — an open-source hardware reimagining of the Sinclair ZX81 and Timex Sinclair 1000.
 
+## Documentation
+
+- [Repository Structure](docs/repository-structure.md)
+- [Product Architecture](docs/product-architecture.md)
+
 ## Product Family
 
 | Product   | Description                                                     |
