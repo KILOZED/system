@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Validate the KILOZED part registry and configuration manifests.
+
+Checks parts/*.yaml and configurations/*.yaml against the rules in
+docs/part-numbering.md and docs/configuration-manifests.md.
+
+Usage: python3 scripts/validate.py
+Requires PyYAML (pip install pyyaml).
+"""
+
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+
+NUMBER = re.compile(r"^KZ-\d{5}$")
+REVISION = re.compile(r"^[A-HJ-NPRT-WY]+$")
+RELEASE = re.compile(r"^(?P<config>[a-z]+)-v\d+\.\d+$")
+
+CATEGORIES = {"part", "pcb", "pcba", "assembly", "purchased", "kit", "product"}
+DESIGNED = {"part", "pcb", "pcba", "assembly", "product"}
+STATUSES = {"development", "active", "obsolete"}
+REPOSITORIES = {"system", "mechanical", "keyboard", "zx-wespi", "sram"}
+CONFIGURATIONS = {"classic", "enhanced"}
+
+PART_REQUIRED = {"number", "name", "category", "status", "description"}
+PART_OPTIONAL = {"repository", "pcb", "sources", "superseded_by", "notes"}
+MANIFEST_FIELDS = {"configuration", "product", "release", "items"}
+ITEM_FIELDS = {"number", "revision"}
+
+errors = []
+
+
+def error(path, message):
+    errors.append(f"{path.relative_to(ROOT)}: {message}")
+
+
+def load(path):
+    try:
+        data = yaml.safe_load(path.read_text())
+    except yaml.YAMLError as exc:
+        error(path, f"invalid YAML: {exc}")
+        return None
+    if not isinstance(data, dict):
+        error(path, "must contain a mapping")
+        return None
+    return data
+
+
+def check_parts():
+    parts = {}
+    for path in sorted((ROOT / "parts").glob("*")):
+        if path.suffix != ".yaml":
+            error(path, "unexpected file; records must be .yaml")
+            continue
+        record = load(path)
+        if record is None:
+            continue
+
+        for field in sorted(PART_REQUIRED - record.keys()):
+            error(path, f"missing required field '{field}'")
+        for field in sorted(record.keys() - PART_REQUIRED - PART_OPTIONAL):
+            error(path, f"unknown field '{field}'")
+
+        number = record.get("number")
+        if not isinstance(number, str) or not NUMBER.match(number):
+            error(path, f"invalid part number {number!r}")
+            continue
+        if number == "KZ-00000":
+            error(path, "KZ-00000 is reserved for examples")
+        if path.name != f"{number.lower()}.yaml":
+            error(path, f"filename must be {number.lower()}.yaml")
+
+        category = record.get("category")
+        if category not in CATEGORIES:
+            error(path, f"unknown category {category!r}")
+        if record.get("status") not in STATUSES:
+            error(path, f"unknown status {record.get('status')!r}")
+
+        repository = record.get("repository")
+        if category in DESIGNED and repository is None:
+            error(path, "designed items require 'repository'")
+        if repository is not None and repository not in REPOSITORIES:
+            error(path, f"unknown repository {repository!r}")
+
+        if category == "pcba" and "pcb" not in record:
+            error(path, "pcba items require 'pcb'")
+        if category != "pcba" and "pcb" in record:
+            error(path, "'pcb' applies only to pcba items")
+
+        if category == "purchased":
+            sources = record.get("sources")
+            if not isinstance(sources, list) or not sources:
+                error(path, "purchased items require at least one source")
+            else:
+                for source in sources:
+                    if not isinstance(source, dict) or not {"manufacturer", "mpn"} <= source.keys():
+                        error(path, "each source requires 'manufacturer' and 'mpn'")
+        elif "sources" in record:
+            error(path, "'sources' applies only to purchased items")
+
+        parts[number] = (path, record)
+
+    for number, (path, record) in parts.items():
+        pcb = record.get("pcb")
+        if pcb is not None and parts.get(pcb, (None, {}))[1].get("category") != "pcb":
+            error(path, f"'pcb' {pcb!r} is not a registered pcb item")
+        replacement = record.get("superseded_by")
+        if replacement is not None:
+            if replacement not in parts:
+                error(path, f"'superseded_by' {replacement!r} is not registered")
+            if record.get("status") != "obsolete":
+                error(path, "superseded items must have status 'obsolete'")
+
+    return parts
+
+
+def check_manifests(parts):
+    for path in sorted((ROOT / "configurations").glob("*")):
+        if path.suffix != ".yaml":
+            error(path, "unexpected file; manifests must be .yaml")
+            continue
+        manifest = load(path)
+        if manifest is None:
+            continue
+
+        for field in sorted(MANIFEST_FIELDS - manifest.keys()):
+            error(path, f"missing required field '{field}'")
+        for field in sorted(manifest.keys() - MANIFEST_FIELDS):
+            error(path, f"unknown field '{field}'")
+
+        configuration = manifest.get("configuration")
+        if configuration not in CONFIGURATIONS:
+            error(path, f"unknown configuration {configuration!r}")
+        if path.stem != configuration:
+            error(path, f"filename must be {configuration}.yaml")
+
+        product = manifest.get("product")
+        if product not in parts:
+            error(path, f"product {product!r} is not registered")
+        elif parts[product][1].get("category") != "product":
+            error(path, f"{product} is not a product item")
+
+        release = manifest.get("release")
+        if release is not None:
+            match = RELEASE.match(str(release))
+            if not match or match.group("config") != configuration:
+                error(path, f"release must be null or '{configuration}-vMAJOR.MINOR', not {release!r}")
+
+        items = manifest.get("items")
+        if not isinstance(items, list):
+            error(path, "'items' must be a list")
+            continue
+
+        seen = set()
+        for item in items:
+            if not isinstance(item, dict):
+                error(path, f"invalid item {item!r}")
+                continue
+            for field in sorted(item.keys() - ITEM_FIELDS):
+                error(path, f"unknown item field '{field}'")
+            number = item.get("number")
+            if number in seen:
+                error(path, f"{number} is listed more than once")
+            seen.add(number)
+            if number == product:
+                error(path, f"{number} is the product and must not be listed in items")
+            if number not in parts:
+                error(path, f"{number!r} is not registered")
+                continue
+
+            category = parts[number][1].get("category")
+            revision = item.get("revision")
+            if category == "purchased":
+                if revision is not None:
+                    error(path, f"{number} is purchased and takes no revision")
+            elif revision is None:
+                error(path, f"{number} requires a revision")
+            elif revision == "development":
+                if release is not None:
+                    error(path, f"{number} is in development; a release requires released revisions")
+            elif not REVISION.match(str(revision)):
+                error(path, f"{number} has invalid revision {revision!r}")
+
+
+def main():
+    parts = check_parts()
+    check_manifests(parts)
+    if errors:
+        print("\n".join(errors))
+        print(f"\n{len(errors)} error(s)")
+        return 1
+    print(f"OK: {len(parts)} part records, all manifests valid")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

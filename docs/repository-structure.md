@@ -8,6 +8,9 @@ This document defines the intended directory structure and organizational conven
 
 ```text
 system/
+├── .github/
+│   └── workflows/
+│       └── validate.yml
 ├── configurations/
 │   ├── classic.yaml
 │   └── enhanced.yaml
@@ -23,6 +26,8 @@ system/
 ├── images/
 ├── parts/
 │   └── kz-NNNNN.yaml
+├── scripts/
+│   └── validate.py
 ├── .gitignore
 ├── CHANGELOG.md
 ├── LICENSE
@@ -63,6 +68,8 @@ Configuration identifiers are defined in [Product Architecture](product-architec
 | `docs/interfaces/` | Interface specifications governing compatibility between subsystems. |
 | `images/` | System-level photographs, diagrams, and illustrations. |
 | `parts/` | Part registry: one YAML record per engineering part number. See [Part Numbering](part-numbering.md). |
+| `scripts/` | Repository tooling, including validation of the part registry and configuration manifests. |
+| `.github/workflows/` | Automated validation on every push and pull request. |
 
 ## Engineering Documentation
 

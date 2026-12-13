@@ -123,7 +123,12 @@ sources:
 
 `KZ-00000` and the values above are illustrative only and are never assigned.
 
-The record format will be validated automatically once a validation script is established.
+Records are validated by `scripts/validate.py`, which runs automatically on every push and pull request. To run it locally:
+
+```sh
+pip install pyyaml
+python3 scripts/validate.py
+```
 
 ## Related Documentation
 

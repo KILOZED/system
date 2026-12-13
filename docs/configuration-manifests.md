@@ -45,6 +45,7 @@ Comments naming each item may be added for readability. The part registry remain
 - A product release requires every designed item to have a released revision. A manifest containing `development` items cannot be released.
 - The manifest at a release tag is the definitive configuration of that release. Changes between releases are recorded in `CHANGELOG.md`.
 - Shared items appear in each manifest that uses them, with the same part number.
+- Manifests are validated by `scripts/validate.py` together with the part registry.
 
 ## Related Documentation
 

@@ -9,3 +9,4 @@ All notable changes to the KILOZED system repository are documented in this file
 - Product architecture, part numbering, revision policy, configuration manifest, and design repository convention documents.
 - Part registry with initial KILOZED Classic part numbers `KZ-00001` to `KZ-00006`.
 - KILOZED Classic configuration manifest.
+- Validation script and workflow for the part registry and configuration manifests.
