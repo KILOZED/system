@@ -23,6 +23,8 @@ Contribution guidelines, code of conduct, and issue and pull request templates a
 - Native CAD and EDA files follow the naming restrictions of their tools where these conflict with this convention.
 - Exported files use the part number in lowercase and keep that name across revisions, for example `kz-00003.stl`. The revision is identified by the Git tag.
 - Files distributed outside the repository add the revision, for example `kz-00003-b.stl`.
+- Print-ready files, oriented for printing and including removable support features such as support fins, add `-print`, for example `kz-00004-print.3mf` and, when distributed, `kz-00004-b-print.3mf`. They represent the same part and revision as the plain geometry.
+- FreeCAD source models are named after the part number, for example `kz-00004.FCStd`.
 
 ## Organization
 
@@ -32,12 +34,11 @@ Contribution guidelines, code of conduct, and issue and pull request templates a
 
 | Directory | Content |
 | --- | --- |
-| `creo/` | Native Pro/ENGINEER / Creo source files. |
-| `freecad/` | Independently maintained FreeCAD models. |
+| `freecad/` | FreeCAD source models. |
 | `kicad/` | KiCad project, including project-specific symbol, footprint, and 3D model libraries. |
 | `step/` | STEP solid models. |
 | `stl/` | STL models for additive manufacturing. |
-| `3mf/` | 3MF models, including recommended print settings where applicable. |
+| `3mf/` | 3MF models. Print-ready 3MF files are slicer projects including recommended print settings. |
 | `fabrication/` | PCB fabrication and assembly outputs: Gerber, drill, bill of materials, and placement files. |
 | `pdf/` | Schematics and drawings in PDF. |
 
@@ -49,6 +50,20 @@ Format directories are created only when they contain files.
 - Exported files are regenerated whenever the source changes. A tagged revision must contain exports that match its source.
 - Units are millimeters.
 - STL files are exported in binary format.
+- Print-ready files are part of the revision. Any change to them, including support features only, requires a new revision.
+- Recommended print settings are also documented as text in `docs/manufacturing/`, so that they can be applied in any slicer.
+
+## Mechanical Source Models
+
+- FreeCAD models are the design authority for KILOZED mechanical designs. The FreeCAD version used is stated in the repository `README.md`.
+- Designs originally developed in proprietary CAD are recreated as parametric FreeCAD models. Proprietary CAD files are not published.
+- Before a recreated model becomes the design authority, it is verified against a reference STEP export of the original design:
+  - Overall dimensions agree within 0.05 mm.
+  - Volume agrees within 0.1 %.
+  - A boolean comparison of the two solids shows no unintended differences.
+- The verification is recorded in the repository `CHANGELOG.md`.
+- Until a part's FreeCAD model is verified, its development exports may be derived from the reference STEP export.
+- A part's first released revision requires a verified FreeCAD source model. All subsequent changes are made in the FreeCAD model.
 
 ## Electronic Designs
 
