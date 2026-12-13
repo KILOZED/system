@@ -8,6 +8,8 @@ System architecture, engineering standards, subsystem integration, and product c
 - [Product Architecture](docs/product-architecture.md)
 - [Part Numbering](docs/part-numbering.md)
 - [Revision Policy](docs/revision-policy.md)
+- [Configuration Manifests](docs/configuration-manifests.md)
+- [Design Repository Conventions](docs/design-repository-conventions.md)
 
 ## Product Family
 
@@ -36,6 +38,8 @@ This repository establishes project-wide engineering standards, product configur
 The KILOZED hardware designs and associated documentation are licensed under the [CERN Open Hardware Licence Version 2 — Strongly Reciprocal (CERN-OHL-S v2)](LICENSE).
 
 SPDX-License-Identifier: `CERN-OHL-S-2.0`
+
+Copyright 2026 Code Surfer LLC and KILOZED contributors.
 
 ## Project Links
 

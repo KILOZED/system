@@ -1,0 +1,6 @@
+number: KZ-00002
+name: Assembly, mechanical, Classic
+category: assembly
+status: development
+description: Mechanical assembly of the case, keyboard bezel, top hatch, and badge.
+repository: mechanical

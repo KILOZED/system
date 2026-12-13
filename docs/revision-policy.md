@@ -74,7 +74,7 @@ For example, `classic-v1.0` and `enhanced-v1.0`.
 A product release identifies:
 
 - Every numbered item and its exact revision, in the product configuration manifest.
-- The exact commit of each design repository.
+- The revision tags in each design repository, which fix the exact source and exported files of each item.
 - The changes since the previous release, in the changelog.
 
 The release package includes the exported files, bill of materials, and license.
@@ -82,5 +82,6 @@ The release package includes the exported files, bill of materials, and license.
 ## Related Documentation
 
 - [Part Numbering](part-numbering.md)
+- [Configuration Manifests](configuration-manifests.md)
 - [Product Architecture](product-architecture.md)
 - [Repository Structure](repository-structure.md)

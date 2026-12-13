@@ -8,27 +8,23 @@ This document defines the intended directory structure and organizational conven
 
 ```text
 system/
-├── mechanical/
-├── keyboard/
-├── zx-wespi/
-├── sram/
 ├── configurations/
 │   ├── classic.yaml
 │   └── enhanced.yaml
 ├── docs/
 │   ├── interfaces/
-│   ├── repository-structure.md
-│   ├── product-architecture.md
+│   ├── configuration-manifests.md
+│   ├── design-repository-conventions.md
 │   ├── part-numbering.md
-│   ├── revision-policy.md
-│   └── release-process.md
+│   ├── product-architecture.md
+│   ├── release-process.md
+│   ├── repository-structure.md
+│   └── revision-policy.md
 ├── images/
 ├── parts/
 │   └── kz-NNNNN.yaml
-├── .gitmodules
 ├── .gitignore
 ├── CHANGELOG.md
-├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
@@ -37,16 +33,16 @@ The structure represents the intended organization of the repository, not necess
 
 ## Design Repositories
 
-The following directories are intended to be Git submodules referencing independently maintained design repositories within the KILOZED GitHub organization.
+Component designs are maintained in independent design repositories within the KILOZED GitHub organization. They are referenced through configuration manifests and revision tags, not included as Git submodules. See [Configuration Manifests](configuration-manifests.md).
 
-| Directory | Repository | Description |
-|---|---|---|
-| `mechanical/` | `KILOZED/mechanical` | Mechanical CAD designs and additive manufacturing models. |
-| `keyboard/` | `KILOZED/keyboard` | Keyboard subsystem designs, electrical interconnections, and assembly documentation. |
-| `zx-wespi/` | `KILOZED/zx-wespi` | ZX-Wespi carrier board designs. |
-| `sram/` | `KILOZED/sram` | SRAM expansion board designs. |
+| Repository | Description |
+|---|---|
+| `KILOZED/mechanical` | Mechanical CAD designs and additive manufacturing models. |
+| `KILOZED/keyboard` | Keyboard subsystem designs, electrical interconnections, and assembly documentation. |
+| `KILOZED/zx-wespi` | ZX-Wespi carrier board designs. |
+| `KILOZED/sram` | SRAM expansion board designs. |
 
-Each submodule references a specific commit in its respective repository. Authoritative component design files remain in their originating repositories.
+Authoritative component design files remain in their originating repositories.
 
 ## Product Configurations
 
@@ -55,7 +51,7 @@ The `configurations/` directory contains machine-readable YAML manifests definin
 | File | Description |
 |---|---|
 | `classic.yaml` | KILOZED (Classic) product configuration. |
-| `enhanced.yaml` | KILOZED E (Enhanced) product configuration. Planned. |
+| `enhanced.yaml` | KILOZED E (Enhanced) product configuration. Created when Enhanced designs exist. |
 
 Configuration identifiers are defined in [Product Architecture](product-architecture.md). Shared components may be referenced by multiple configurations without duplicating their design files.
 
@@ -72,20 +68,20 @@ Configuration identifiers are defined in [Product Architecture](product-architec
 
 | File | Description |
 |---|---|
-| `repository-structure.md` | Repository organization and directory conventions. |
-| `product-architecture.md` | Product family, subsystem boundaries, and design ownership. |
+| `configuration-manifests.md` | Product configuration manifest format and rules. |
+| `design-repository-conventions.md` | Conventions common to all design repositories. |
 | `part-numbering.md` | Project-wide engineering part numbering conventions. |
-| `revision-policy.md` | Engineering revision and configuration management conventions. |
-| `release-process.md` | Procedures for establishing and publishing system-level releases. |
+| `product-architecture.md` | Product family, subsystem boundaries, and design ownership. |
+| `release-process.md` | Procedures for establishing and publishing system-level releases. Planned. |
+| `repository-structure.md` | Repository organization and directory conventions. |
+| `revision-policy.md` | Engineering revision and product release identification. |
 
 ## Repository Configuration and Documentation Files
 
 | File | Description |
 |---|---|
-| `.gitmodules` | Git submodule repository URLs and local paths. |
 | `.gitignore` | Repository-specific Git exclusion rules. |
 | `CHANGELOG.md` | System-level release and change history. |
-| `CONTRIBUTING.md` | Contribution guidelines. |
 | `LICENSE` | Complete CERN-OHL-S-2.0 license text. |
 | `README.md` | Repository overview and documentation navigation. |
 
@@ -94,8 +90,7 @@ Configuration identifiers are defined in [Product Architecture](product-architec
 - Use lowercase, hyphen-separated directory and engineering documentation filenames.
 - Retain conventional filenames for standard repository files, such as `README.md`, `LICENSE`, and `CHANGELOG.md`.
 - Maintain authoritative component designs in their respective design repositories rather than duplicating them in the system repository.
-- Use Git submodule commit references to identify exact subsystem repository states.
-- Use product configuration manifests to identify the components and revisions applicable to each product configuration.
+- Use product configuration manifests and revision tags to identify the exact items and revisions of each product configuration.
 - Maintain project-wide engineering standards and cross-subsystem interface specifications in the system repository.
 - Use Git history and release tags to preserve historical system configurations.
 - Create directories and files as needed rather than maintaining empty placeholders.

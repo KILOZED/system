@@ -1,0 +1,17 @@
+# KILOZED (Classic) product configuration.
+# See docs/configuration-manifests.md.
+
+configuration: classic
+product: KZ-00001
+release: null
+items:
+  - number: KZ-00002  # Assembly, mechanical, Classic
+    revision: development
+  - number: KZ-00003  # Case, monobody, Classic
+    revision: development
+  - number: KZ-00004  # Bezel, keyboard, Classic
+    revision: development
+  - number: KZ-00005  # Hatch, top, Classic
+    revision: development
+  - number: KZ-00006  # Badge, Classic
+    revision: development

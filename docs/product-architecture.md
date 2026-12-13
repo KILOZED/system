@@ -75,14 +75,14 @@ System-level interface specifications are maintained in `system/docs/interfaces/
 
 ## System Integration
 
-The system repository integrates independently maintained design repositories. The intended implementation uses Git submodules to reference exact repository commits and YAML configuration manifests to identify the components and revisions comprising each product configuration.
+The system repository integrates independently maintained design repositories through YAML configuration manifests. Each manifest identifies the numbered items and exact revisions comprising a product configuration. Design repositories are not included as Git submodules.
 
 The configuration manifests are maintained under `configurations/`:
 
 - `classic.yaml` — KILOZED product configuration.
 - `enhanced.yaml` — KILOZED E product configuration.
 
-A repository commit identifies a source baseline; a configuration manifest identifies the selected engineering designs within that baseline. Both are required to establish an unambiguous product configuration under the proposed integration approach.
+Each revision is established by an immutable Git tag in the responsible design repository. A configuration manifest therefore identifies the exact source and exported files of every item in a product configuration. See [Configuration Manifests](configuration-manifests.md).
 
 Subsystem repositories remain independently accessible and usable. Authoritative design files shall not be duplicated between repositories merely to represent assembly membership.
 
@@ -100,9 +100,13 @@ Detailed part numbering, revision, and release policies are established separate
 
 Classic is the current development configuration. Enhanced is planned; its detailed geometry, keyboard implementation, and compatibility with existing components have not yet been established.
 
-Shared components shall be identified through verified interface compatibility rather than assumed commonality. The Git submodule and configuration manifest implementation remains subject to validation during repository integration.
+Shared components shall be identified through verified interface compatibility rather than assumed commonality. Classic and Enhanced share no mechanical components.
 
 ## Related Documentation
 
 - [Repository Structure](repository-structure.md)
+- [Part Numbering](part-numbering.md)
+- [Revision Policy](revision-policy.md)
+- [Configuration Manifests](configuration-manifests.md)
+- [Design Repository Conventions](design-repository-conventions.md)
 - [Project License](../LICENSE)

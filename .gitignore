@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Generated output, such as databases built from the part registry
+/build/
