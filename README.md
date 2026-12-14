@@ -29,6 +29,8 @@ Classic and Enhanced are distinct products with independent engineering baseline
 | zx-wespi                                            | ZX-Wespi carrier board designs.                       | Planned     |
 | sram                                                | SRAM expansion board designs.                         | Planned     |
 
+The [zeddy-font](https://github.com/KILOZED/zeddy-font) repository provides Zeddy, the project's pixel-exact font based on the ZX81 character set, under the SIL Open Font License 1.1.
+
 ## System Engineering
 
 This repository establishes project-wide engineering standards, product configurations, interface specifications, component compatibility, assembly documentation, and release management.

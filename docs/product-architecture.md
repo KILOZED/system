@@ -33,7 +33,7 @@ Classic and Enhanced are distinct product configurations, not successive revisio
 
 The `system` repository is the system-level design authority. Each component or subsystem repository is the design authority for the designs it maintains.
 
-The `.github` and `landing-page` repositories support the organization and website respectively and are outside the hardware configuration baseline.
+The `.github`, `landing-page`, and `zeddy-font` repositories support the organization, the website, and the project typeface respectively and are outside the hardware configuration baseline. Lettering on KILOZED parts, such as the badge, uses the glyph data of the Zeddy font maintained in `zeddy-font`.
 
 ## Subsystem Boundaries
 

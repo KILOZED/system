@@ -49,6 +49,16 @@ Component designs are maintained in independent design repositories within the K
 
 Authoritative component design files remain in their originating repositories.
 
+## Supporting Repositories
+
+Supporting repositories are outside the hardware configuration baseline. They do not receive part numbers and are not referenced by configuration manifests.
+
+| Repository | Description | License |
+|---|---|---|
+| `KILOZED/.github` | Organization profile and shared community files. | — |
+| `KILOZED/landing-page` | Project website. Private. | — |
+| `KILOZED/zeddy-font` | Zeddy, a pixel-exact font based on the ZX81 character set. Source of the glyph data for lettering on KILOZED parts. | SIL OFL 1.1 (fonts and glyph data), MIT (scripts) |
+
 ## Product Configurations
 
 The `configurations/` directory contains machine-readable YAML manifests defining product configurations, component selections, and engineering revisions.
