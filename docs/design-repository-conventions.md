@@ -63,7 +63,8 @@ Format directories are created only when they contain files.
   - A boolean comparison of the two solids shows no unintended differences.
 - The verification is recorded in the repository `CHANGELOG.md`.
 - Until a part's FreeCAD model is verified, its development exports may be derived from the reference STEP export.
-- A part's first released revision requires a verified FreeCAD source model. All subsequent changes are made in the FreeCAD model.
+- The first released revision of a recreated part requires a verified FreeCAD source model. Designs created in FreeCAD need no reference verification. All subsequent changes are made in the FreeCAD model.
+- Every part's first released revision also requires a test print of its published files and a fit check with the parts it mates with. A print of the original design or of an earlier version does not count. The test print is recorded in the repository `CHANGELOG.md`.
 
 ## Electronic Designs
 
