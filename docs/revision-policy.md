@@ -44,7 +44,7 @@ kz-NNNNN-R
 
 ## Assemblies and Bills of Materials
 
-Assembly bills of materials reference part numbers without revisions. Any released revision of a part is acceptable within an assembly unless the assembly states otherwise. A component revision therefore does not by itself require an assembly revision.
+[Bills of materials](bills-of-materials.md) reference part numbers without revisions. Any released revision of a part is acceptable within an assembly unless the assembly states otherwise. A component revision therefore does not by itself require an assembly revision.
 
 The exact revision of each item in a product is fixed by the product configuration manifest.
 
@@ -83,5 +83,6 @@ The release package includes the exported files, bill of materials, and license.
 
 - [Part Numbering](part-numbering.md)
 - [Configuration Manifests](configuration-manifests.md)
+- [Bills of Materials](bills-of-materials.md)
 - [Product Architecture](product-architecture.md)
 - [Repository Structure](repository-structure.md)

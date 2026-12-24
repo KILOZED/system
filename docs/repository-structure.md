@@ -11,11 +11,14 @@ system/
 ├── .github/
 │   └── workflows/
 │       └── validate.yml
+├── bom/
+│   └── kz-NNNNN.csv
 ├── configurations/
 │   ├── classic.yaml
 │   └── enhanced.yaml
 ├── docs/
 │   ├── interfaces/
+│   ├── bills-of-materials.md
 │   ├── configuration-manifests.md
 │   ├── design-repository-conventions.md
 │   ├── part-numbering.md
@@ -74,11 +77,12 @@ Configuration identifiers are defined in [Product Architecture](product-architec
 
 | Directory | Description |
 |---|---|
+| `bom/` | Bills of materials of products and kits whose design authority is the system repository. See [Bills of Materials](bills-of-materials.md). |
 | `docs/` | System-level engineering documentation and project-wide standards. |
 | `docs/interfaces/` | Interface specifications governing compatibility between subsystems. |
 | `images/` | System-level photographs, diagrams, and illustrations. |
 | `parts/` | Part registry: one YAML record per engineering part number. See [Part Numbering](part-numbering.md). |
-| `scripts/` | Repository tooling, including validation of the part registry and configuration manifests. |
+| `scripts/` | Repository tooling, including validation of the part registry, configuration manifests, and bills of materials. |
 | `.github/workflows/` | Automated validation on every push and pull request. |
 
 ## Engineering Documentation
