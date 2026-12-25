@@ -1,0 +1,9 @@
+number: KZ-00019
+name: Header, pin, male, 1x08, 2.54 mm, vertical
+category: purchased
+status: active
+description: Single-row 8-pin male header, 2.54 mm pitch, vertical through-hole, unshrouded.
+sources:
+  - manufacturer: Sullins Connector Solutions
+    mpn: PRPC040SAAN-RC
+    notes: 40-pin breakaway strip, cut to 8 pins. One strip makes five headers.

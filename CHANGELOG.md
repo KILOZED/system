@@ -16,7 +16,8 @@ All notable changes to the KILOZED system repository are documented in this file
 - KiCad symbol fields `IPN`, `Manufacturer`, and `MPN`, and the command that exports a PCBA bill of materials.
 - Every item that is picked, packed, or fitted by hand receives a part number, including electronic components.
 - Commercial SKU scheme (`KZS-NNNNN`), maintained outside this repository and referencing one numbered item each.
-- Part numbers `KZ-00007` to `KZ-00017` for the ZX-Wespi video carrier board and its components.
+- Part numbers `KZ-00007` to `KZ-00020` for the ZX-Wespi video carrier board and its components.
+- Items cut from longer stock, such as pin headers, are numbered by the length fitted.
 
 ### Changed
 
