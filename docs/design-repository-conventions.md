@@ -39,8 +39,9 @@ Contribution guidelines, code of conduct, and issue and pull request templates a
 | `step/` | STEP solid models. |
 | `stl/` | STL models for additive manufacturing. |
 | `3mf/` | 3MF models. Print-ready 3MF files are slicer projects including recommended print settings. |
-| `fabrication/` | PCB fabrication and assembly outputs: Gerber, drill, bill of materials, and placement files. |
+| `fabrication/` | PCB fabrication and assembly outputs: Gerber, drill, and placement files, and any manufacturer-specific BOM derived from `bom/`. |
 | `pdf/` | Schematics and drawings in PDF. |
+| `bom/` | Bills of materials of PCBAs, assemblies, kits, and products, as defined in [Bills of Materials](bills-of-materials.md). |
 
 Format directories are created only when they contain files.
 
@@ -71,6 +72,7 @@ Format directories are created only when they contain files.
 - KiCad projects are self-contained: project-specific libraries are stored within the project with relative paths, so the project opens without external libraries.
 - The KiCad version used is stated in the repository `README.md`.
 - Fabrication outputs are generated from the KiCad project and stored in `fabrication/`.
+- Every KiCad project uses the `IPN`, `Manufacturer`, and `MPN` symbol fields, and exports its PCBA bill of materials to `bom/`, as defined in [Bills of Materials](bills-of-materials.md).
 
 ## Third-Party Files
 
@@ -101,3 +103,4 @@ Copyright 2026 Code Surfer LLC and KILOZED contributors.
 - [Part Numbering](part-numbering.md)
 - [Revision Policy](revision-policy.md)
 - [Configuration Manifests](configuration-manifests.md)
+- [Bills of Materials](bills-of-materials.md)

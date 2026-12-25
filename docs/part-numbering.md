@@ -39,6 +39,12 @@ Every part number is assigned one category. The category is recorded in the regi
 
 ## Assignment Rules
 
+### Items That Receive a Part Number
+
+Every item that a person picks, packs, or fits receives a part number, so that bins, pick lists, bills of materials, and the inventory all identify it by the same short number. This includes every electronic component on a board that is assembled by hand or supplied loose in a kit, such as resistors, capacitors, integrated circuits, sockets, and connectors.
+
+Components fitted only by a contract manufacturer, and never stocked or handled by KILOZED, may be identified by manufacturer and manufacturer part number alone. A component stocked by KILOZED, or supplied in a kit, receives a part number.
+
 ### Product-Specific and Shared Items
 
 A component used by more than one product retains a single part number when it is verified as interchangeable in each product. Product-specific, non-interchangeable designs receive separate part numbers. Classic and Enhanced share no mechanical components; their mechanical parts therefore receive separate part numbers.
@@ -55,14 +61,27 @@ Purchased items receive KZ part numbers. The part number identifies the item's r
 
 - Adding or removing an approved source does not change the part number.
 - A source that is not interchangeable with the existing approved sources requires a new part number.
+- Components with the same form, fit, and function share one part number across all boards and products, such as every 10 kΩ resistor of the same size, tolerance, and power rating.
+- In KiCad schematics, the part number is carried in the symbol's `IPN` field, as defined in [Bills of Materials](bills-of-materials.md).
 
 ### External Items
 
-Original ZX81 and TS-1000 motherboards and other items supplied by the builder are not KILOZED parts and do not receive part numbers. Bills of materials identify them as builder-supplied items.
+Original ZX81 and TS-1000 motherboards and other items supplied by the builder are not KILOZED parts and do not receive part numbers. [Bills of materials](bills-of-materials.md) list them by description, with no part number.
 
 ### Commercial SKUs
 
-Commercial SKUs are not engineering part numbers and follow a separate scheme. Each SKU references the part number of the kit or product it supplies.
+Commercial SKUs are not engineering part numbers. They identify what Code Surfer LLC offers for sale, and follow their own scheme.
+
+```text
+KZS-NNNNN
+```
+
+- `KZS-` prefix followed by five decimal digits, zero-padded, assigned sequentially from `KZS-00001`. The prefix keeps SKUs from being mistaken for part numbers.
+- SKUs are non-significant and permanent, like part numbers: never reused, even after the offer is discontinued.
+- Each SKU supplies exactly one numbered item, in a stated quantity: usually a `kit` or `product`, or a single item sold on its own, such as a spare `part` or a pack of a `purchased` item.
+- An SKU may add variant attributes that do not affect form, fit, or function, such as colour. Any difference in form, fit, or function requires its own part number, never only an SKU variant.
+- SKUs carry no revision. The revision supplied is recorded per shipment by the inventory, from the stock that is shipped.
+- SKUs, prices, and stock are maintained in Code Surfer's inventory system, not in this repository. Public SKU names use the product names `KILOZED` and `KILOZED E`.
 
 ### New Part Number or New Revision
 
@@ -102,7 +121,7 @@ repository: mechanical
 | `category`      | Yes                  | One of the categories defined above.                                        |
 | `status`        | Yes                  | `development`, `active`, or `obsolete`.                                     |
 | `description`   | Yes                  | One-sentence description of the item.                                       |
-| `repository`    | For designed items   | KILOZED repository that is the design authority.                            |
+| `repository`    | For designed items and kits | KILOZED repository that is the design authority, and that holds the item's [bill of materials](bills-of-materials.md) where it has one. |
 | `pcb`           | For `pcba`           | Part number of the bare PCB.                                                |
 | `sources`       | For `purchased`      | Approved sources, each with `manufacturer` and `mpn`.                       |
 | `superseded_by` | Optional             | Part number of the replacement item.                                        |
@@ -134,4 +153,5 @@ python3 scripts/validate.py
 
 - [Product Architecture](product-architecture.md)
 - [Revision Policy](revision-policy.md)
+- [Bills of Materials](bills-of-materials.md)
 - [Repository Structure](repository-structure.md)

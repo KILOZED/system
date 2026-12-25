@@ -41,7 +41,7 @@ Comments naming each item may be added for readability. The part registry remain
 
 ## Rules
 
-- Each numbered item appears once. The manifest lists the items of the product; assembly structure and quantities are defined by bills of materials.
+- Each numbered item appears once. The manifest lists the items of the product; assembly structure and quantities are defined by [bills of materials](bills-of-materials.md).
 - A product release requires every designed item to have a released revision. A manifest containing `development` items cannot be released.
 - The manifest at a release tag is the definitive configuration of that release. Changes between releases are recorded in `CHANGELOG.md`.
 - Shared items appear in each manifest that uses them, with the same part number.
@@ -51,4 +51,5 @@ Comments naming each item may be added for readability. The part registry remain
 
 - [Part Numbering](part-numbering.md)
 - [Revision Policy](revision-policy.md)
+- [Bills of Materials](bills-of-materials.md)
 - [Product Architecture](product-architecture.md)

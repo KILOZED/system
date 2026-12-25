@@ -9,6 +9,7 @@ System architecture, engineering standards, subsystem integration, and product c
 - [Part Numbering](docs/part-numbering.md)
 - [Revision Policy](docs/revision-policy.md)
 - [Configuration Manifests](docs/configuration-manifests.md)
+- [Bills of Materials](docs/bills-of-materials.md)
 - [Design Repository Conventions](docs/design-repository-conventions.md)
 
 ## Product Family

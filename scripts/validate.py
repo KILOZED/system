@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""Validate the KILOZED part registry and configuration manifests.
+"""Validate the KILOZED part registry, configuration manifests and bills of materials.
 
-Checks parts/*.yaml and configurations/*.yaml against the rules in
-docs/part-numbering.md and docs/configuration-manifests.md.
+Checks parts/*.yaml, configurations/*.yaml and every bom/kz-*.csv against the
+rules in docs/part-numbering.md, docs/configuration-manifests.md and
+docs/bills-of-materials.md.
 
-Usage: python3 scripts/validate.py
+Usage:
+  python3 scripts/validate.py              # this repository
+  python3 scripts/validate.py --repo PATH  # also the BOMs of a design repository checkout
+  python3 scripts/validate.py --repo PATH --repository NAME  # if the folder name differs
 Requires PyYAML (pip install pyyaml).
 """
 
+import argparse
+import csv
+import io
 import re
 import sys
 from pathlib import Path
@@ -22,6 +29,8 @@ RELEASE = re.compile(r"^(?P<config>[a-z]+)-v\d+\.\d+$")
 
 CATEGORIES = {"part", "pcb", "pcba", "assembly", "purchased", "kit", "product"}
 DESIGNED = {"part", "pcb", "pcba", "assembly", "product"}
+NEEDS_REPOSITORY = DESIGNED | {"kit"}
+HAS_BOM = {"pcba", "assembly", "kit", "product"}
 STATUSES = {"development", "active", "obsolete"}
 REPOSITORIES = {"system", "mechanical", "keyboard", "zx-wespi", "sram"}
 CONFIGURATIONS = {"classic", "enhanced"}
@@ -30,12 +39,18 @@ PART_REQUIRED = {"number", "name", "category", "status", "description"}
 PART_OPTIONAL = {"repository", "pcb", "sources", "superseded_by", "notes"}
 MANIFEST_FIELDS = {"configuration", "product", "release", "items"}
 ITEM_FIELDS = {"number", "revision"}
+BOM_COLUMNS = ["IPN", "Quantity", "Description", "Reference", "Value", "Footprint", "Manufacturer", "MPN", "Phantom"]
+BOM_REQUIRED = {"IPN", "Quantity"}
 
 errors = []
 
 
 def error(path, message):
-    errors.append(f"{path.relative_to(ROOT)}: {message}")
+    try:
+        shown = path.relative_to(ROOT)
+    except ValueError:
+        shown = path
+    errors.append(f"{shown}: {message}")
 
 
 def load(path):
@@ -81,8 +96,8 @@ def check_parts():
             error(path, f"unknown status {record.get('status')!r}")
 
         repository = record.get("repository")
-        if category in DESIGNED and repository is None:
-            error(path, "designed items require 'repository'")
+        if category in NEEDS_REPOSITORY and repository is None:
+            error(path, "designed items and kits require 'repository'")
         if repository is not None and repository not in REPOSITORIES:
             error(path, f"unknown repository {repository!r}")
 
@@ -186,14 +201,167 @@ def check_manifests(parts):
                 error(path, f"{number} has invalid revision {revision!r}")
 
 
+def read_bom(path):
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        error(path, "must be UTF-8")
+        return None, None
+    if text.startswith("\ufeff"):
+        error(path, "must not start with a byte order mark")
+        text = text[1:]
+    if "\r" in text:
+        error(path, "lines must end with a line feed only")
+    reader = csv.reader(io.StringIO(text))
+    try:
+        rows = list(reader)
+    except csv.Error as exc:
+        error(path, f"invalid CSV: {exc}")
+        return None, None
+    if not rows:
+        error(path, "empty file; a header row is required")
+        return None, None
+    header = rows[0]
+    for column in header:
+        if column not in BOM_COLUMNS:
+            error(path, f"unknown column {column!r}")
+    for column in BOM_REQUIRED:
+        if column not in header:
+            error(path, f"missing required column '{column}'")
+    if len(set(header)) != len(header):
+        error(path, "a column is repeated")
+    if not BOM_REQUIRED <= set(header) or len(set(header)) != len(header):
+        return None, None
+    lines = []
+    for number, row in enumerate(rows[1:], start=2):
+        if not any(cell.strip() for cell in row):
+            continue
+        if len(row) != len(header):
+            error(path, f"line {number}: {len(row)} fields, header has {len(header)}")
+            continue
+        lines.append((number, dict(zip(header, (cell.strip() for cell in row)))))
+    return header, lines
+
+
+def check_boms(parts, root, repository):
+    count = 0
+    for path in sorted(root.rglob("bom/*")):
+        if any(part.startswith(".") for part in path.relative_to(root).parts):
+            continue
+        if path.suffix != ".csv" or not path.name.startswith("kz-"):
+            error(path, "unexpected file; bills of materials must be kz-NNNNN.csv")
+            continue
+        number = path.stem.upper()
+        if not NUMBER.match(number):
+            error(path, "filename must be a part number, kz-NNNNN.csv")
+            continue
+        header, lines = read_bom(path)
+        if header is None:
+            continue
+        count += 1
+
+        if number not in parts:
+            error(path, f"{number} is not registered")
+            continue
+        record = parts[number][1]
+        category = record.get("category")
+        if category not in HAS_BOM:
+            error(path, f"{number} is a {category}; only PCBAs, assemblies, kits and products have a BOM")
+            continue
+        if record.get("repository") != repository:
+            error(path, f"{number} names repository {record.get('repository')!r}; its BOM must be stored there")
+        if not lines:
+            error(path, "at least one line is required")
+            continue
+
+        seen = set()
+        pcbs = []
+        for line_number, line in lines:
+            where = f"line {line_number}"
+            quantity = line["Quantity"]
+            if not quantity.isdigit() or int(quantity) < 1:
+                error(path, f"{where}: quantity {quantity!r} must be a positive whole number")
+            phantom = line.get("Phantom", "")
+            if phantom not in ("", "yes"):
+                error(path, f"{where}: Phantom must be 'yes' or empty, not {phantom!r}")
+
+            item = line["IPN"]
+            if not item:
+                if category == "pcba":
+                    error(path, f"{where}: every line of a PCBA BOM requires an IPN")
+                elif not line.get("Description"):
+                    error(path, f"{where}: a builder-supplied line requires a Description")
+                if phantom:
+                    error(path, f"{where}: a builder-supplied line cannot be Phantom")
+                continue
+            if not NUMBER.match(item):
+                error(path, f"{where}: invalid IPN {item!r}")
+                continue
+            if item in seen:
+                error(path, f"{where}: {item} is listed more than once")
+            seen.add(item)
+            if item == number:
+                error(path, f"{where}: {item} cannot contain itself")
+            if item not in parts:
+                error(path, f"{where}: {item} is not registered")
+                continue
+            component = parts[item][1]
+            kind = component.get("category")
+            if kind == "product":
+                error(path, f"{where}: {item} is a product and cannot be a component")
+            if component.get("status") == "obsolete" and record.get("status") != "obsolete":
+                error(path, f"{where}: {item} is obsolete")
+
+            if category == "pcba":
+                if kind == "pcb":
+                    pcbs.append(item)
+                    if quantity != "1":
+                        error(path, f"{where}: the bare PCB must have quantity 1")
+                elif kind not in ("purchased", "part"):
+                    error(path, f"{where}: {item} is a {kind}; a PCBA contains its PCB and purchased or part items")
+
+            if phantom:
+                if category != "kit":
+                    error(path, f"{where}: Phantom is used only in kit BOMs")
+                elif kind not in ("pcba", "assembly"):
+                    error(path, f"{where}: only PCBA and assembly lines can be Phantom")
+
+            manufacturer, mpn = line.get("Manufacturer", ""), line.get("MPN", "")
+            if manufacturer or mpn:
+                if kind != "purchased":
+                    error(path, f"{where}: Manufacturer and MPN apply only to purchased items")
+                else:
+                    approved = [(s.get("manufacturer"), s.get("mpn")) for s in component.get("sources") or [] if isinstance(s, dict)]
+                    if not any((not manufacturer or manufacturer == m) and (not mpn or mpn == n) for m, n in approved):
+                        error(path, f"{where}: {manufacturer or '?'} {mpn or '?'} is not an approved source of {item}")
+
+        if category == "pcba":
+            expected = record.get("pcb")
+            if pcbs != [expected]:
+                error(path, f"a PCBA BOM requires exactly one line for its bare PCB {expected}")
+    return count
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Validate the KILOZED part registry, manifests and BOMs.")
+    parser.add_argument("--repo", type=Path, help="checkout of a design repository whose BOMs to validate")
+    parser.add_argument("--repository", help="that repository's name, if its folder is named otherwise")
+    args = parser.parse_args()
+
     parts = check_parts()
     check_manifests(parts)
+    boms = check_boms(parts, ROOT, "system")
+    if args.repo is not None:
+        repo = args.repo.resolve()
+        if not repo.is_dir():
+            print(f"{args.repo}: not a directory")
+            return 1
+        boms += check_boms(parts, repo, args.repository or repo.name)
     if errors:
         print("\n".join(errors))
         print(f"\n{len(errors)} error(s)")
         return 1
-    print(f"OK: {len(parts)} part records, all manifests valid")
+    print(f"OK: {len(parts)} part records, {boms} bills of materials, all manifests valid")
     return 0
 
 
