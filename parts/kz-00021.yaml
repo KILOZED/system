@@ -1,0 +1,8 @@
+number: KZ-00021
+name: Capacitor, ceramic, 1 uF, 25 V, X7R, radial
+category: purchased
+status: active
+description: Multilayer ceramic capacitor, 1 uF, 10 %, 25 V, X7R, dipped radial, 5.0 mm pitch, 4.0 x 2.5 mm body.
+sources:
+  - manufacturer: TDK
+    mpn: FG28X7R1E105KRT06
