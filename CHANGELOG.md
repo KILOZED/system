@@ -24,3 +24,8 @@ All notable changes to the KILOZED system repository are documented in this file
 
 - Kits name the repository that holds their bill of materials.
 - The `zx-wespi` design repository is named `zx-wespi-carrier`, as it holds a carrier board for the ZX-Wespi module.
+
+### Fixed
+
+- `KZ-00011` requires a socket at least 8.43 mm tall, so that the fitted ZX-Wespi module clears `KZ-00012`. Its approved source is the Sullins `PPPC151LFBN-RC`; the low-profile Oupiin `2042-1X15G00SA`, 5.70 mm tall, is no longer approved.
+- `KZ-00009` is limited to 10.9 mm in height, mounted upright, so that it fits beneath the fitted ZX-Wespi module. Its pitch, not its diameter, constrains the part.
