@@ -1,0 +1,8 @@
+number: KZ-00012
+name: Connector, D-sub, high density, 15-pin, socket
+category: purchased
+status: active
+description: High-density 15-pin D-sub (VGA) socket, female, through-hole, with mounting holes.
+sources:
+  - manufacturer: Amphenol ICC (Commercial Products)
+    mpn: L77HDE15SD1CH4RHNVGA

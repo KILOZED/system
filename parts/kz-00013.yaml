@@ -1,0 +1,8 @@
+number: KZ-00013
+name: Resistor, 1.5 kohm, 5 %, 1/4 W, axial
+category: purchased
+status: active
+description: Carbon film resistor, 1.5 kohm, 5 %, 1/4 W, axial through-hole.
+sources:
+  - manufacturer: YAGEO
+    mpn: CFR-25JB-52-1K5

@@ -1,0 +1,7 @@
+number: KZ-00008
+name: PCBA, ZX-Wespi video carrier
+category: pcba
+status: development
+description: Populated ZX-Wespi video carrier board.
+repository: zx-wespi
+pcb: KZ-00007
