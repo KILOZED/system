@@ -23,12 +23,12 @@ Classic and Enhanced are distinct products with independent engineering baseline
 
 ## Design Repositories
 
-| Repository                                          | Responsibility                                        | Status      |
-| --------------------------------------------------- | ----------------------------------------------------- | ----------- |
-| [mechanical](https://github.com/KILOZED/mechanical) | Mechanical designs and additive manufacturing models. | Established |
-| keyboard                                            | Keyboard subsystem designs.                           | Planned     |
-| zx-wespi                                            | ZX-Wespi carrier board designs.                       | Planned     |
-| sram                                                | SRAM expansion board designs.                         | Planned     |
+| Repository                                          | Responsibility                                        | Status         |
+| --------------------------------------------------- | ----------------------------------------------------- | -------------- |
+| [mechanical](https://github.com/KILOZED/mechanical) | Mechanical designs and additive manufacturing models. | Established    |
+| keyboard                                            | Keyboard subsystem designs.                           | Planned        |
+| zx-wespi-carrier                                    | Carrier board for the ZX-Wespi video module.          | In development |
+| sram                                                | SRAM expansion board designs.                         | Planned        |
 
 The [zeddy-font](https://github.com/KILOZED/zeddy-font) repository provides Zeddy, the project's pixel-exact font based on the ZX81 character set, under the SIL Open Font License 1.1.
 
