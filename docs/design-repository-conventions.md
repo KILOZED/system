@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document defines conventions common to all KILOZED design repositories: `mechanical`, `keyboard`, `zx-wespi`, and `sram`. Each repository documents its specific structure in `docs/repository-structure.md`.
+This document defines conventions common to all KILOZED design repositories: `mechanical`, `keyboard`, `zx-wespi-carrier`, and `sram`. Each repository documents its specific structure in `docs/repository-structure.md`.
 
 ## Required Files
 
@@ -22,6 +22,7 @@ Contribution guidelines, code of conduct, and issue and pull request templates a
 - Directories and documentation files use lowercase kebab-case. Conventional root files, such as `README.md`, `LICENSE`, and `CHANGELOG.md`, are exceptions.
 - Native CAD and EDA files follow the naming restrictions of their tools where these conflict with this convention.
 - Exported files use the part number in lowercase and keep that name across revisions, for example `kz-00003.stl`. The revision is identified by the Git tag.
+- Gerber, drill, and Gerber job files keep the names KiCad derives from the project name, because the job file references the other files by name.
 - Files distributed outside the repository add the revision, for example `kz-00003-b.stl`.
 - Print-ready files, oriented for printing and including removable support features such as support fins, add `-print`, for example `kz-00004-print.3mf` and, when distributed, `kz-00004-b-print.3mf`. They represent the same part and revision as the plain geometry.
 - FreeCAD source models are named after the part number, for example `kz-00004.FCStd`.

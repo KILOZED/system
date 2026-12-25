@@ -28,7 +28,7 @@ Classic and Enhanced are distinct product configurations, not successive revisio
 | `system` | Product architecture, system integration, engineering standards, product configurations, and system-level releases. |
 | `mechanical` | KILOZED-specific enclosure components, keyboard bezels, mechanical assemblies, and manufacturing models. |
 | `keyboard` | Keyboard PCB designs, electrical interconnections, keyboard assembly documentation, and compatibility specifications. |
-| `zx-wespi` | ZX-Wespi carrier board designs and associated documentation. |
+| `zx-wespi-carrier` | Carrier board for the ZX-Wespi video module, and associated documentation. |
 | `sram` | SRAM expansion board designs and associated documentation. |
 
 The `system` repository is the system-level design authority. Each component or subsystem repository is the design authority for the designs it maintains.

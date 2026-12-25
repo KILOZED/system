@@ -47,7 +47,7 @@ Component designs are maintained in independent design repositories within the K
 |---|---|
 | `KILOZED/mechanical` | Mechanical CAD designs and additive manufacturing models. |
 | `KILOZED/keyboard` | Keyboard subsystem designs, electrical interconnections, and assembly documentation. |
-| `KILOZED/zx-wespi` | ZX-Wespi carrier board designs. |
+| `KILOZED/zx-wespi-carrier` | Carrier board for the ZX-Wespi video module. |
 | `KILOZED/sram` | SRAM expansion board designs. |
 
 Authoritative component design files remain in their originating repositories.
