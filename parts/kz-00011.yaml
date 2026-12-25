@@ -2,8 +2,8 @@ number: KZ-00011
 name: Socket, pin, 1x15, 2.54 mm
 category: purchased
 status: active
-description: Single-row 15-pin through-hole socket strip, 2.54 mm pitch, vertical, at least 8.43 mm tall above the board so that the fitted ZX-Wespi module clears KZ-00012.
+description: Single-row 15-pin through-hole socket strip, 2.54 mm pitch, vertical.
 sources:
   - manufacturer: Sullins Connector Solutions
     mpn: PPPC151LFBN-RC
-notes: The low-profile Oupiin 2042-1X15G00SA, 5.70 mm tall, is not an approved source; it does not lift the fitted ZX-Wespi module clear of KZ-00012.
+notes: At least 8.43 mm tall above the board, so that the fitted ZX-Wespi module clears KZ-00012. The low-profile Oupiin 2042-1X15G00SA, 5.70 mm tall, is not an approved source; it does not lift the fitted ZX-Wespi module clear of KZ-00012.
