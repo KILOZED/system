@@ -1,0 +1,8 @@
+number: KZ-00010
+name: Diode, small signal, 1N4148, DO-35
+category: purchased
+status: active
+description: 1N4148 small-signal diode, 100 V, 200 mA, axial DO-35 package.
+sources:
+  - manufacturer: onsemi
+    mpn: 1N4148

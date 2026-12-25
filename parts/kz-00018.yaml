@@ -1,0 +1,8 @@
+number: KZ-00018
+name: Header, JST XH, 1x04, 2.50 mm, vertical
+category: purchased
+status: active
+description: JST XH series shrouded header, 4 positions, 2.50 mm pitch, vertical through-hole.
+sources:
+  - manufacturer: JST
+    mpn: B4B-XH-A(LF)(SN)

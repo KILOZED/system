@@ -63,6 +63,7 @@ Purchased items receive KZ part numbers. The part number identifies the item's r
 - A source that is not interchangeable with the existing approved sources requires a new part number.
 - Components with the same form, fit, and function share one part number across all boards and products, such as every 10 kΩ resistor of the same size, tolerance, and power rating.
 - In KiCad schematics, the part number is carried in the symbol's `IPN` field, as defined in [Bills of Materials](bills-of-materials.md).
+- An item cut from longer stock, such as a pin header broken from a breakaway strip, is numbered by the length fitted, so that bills of materials count whole items. Its approved source names the stock it is cut from, with a note on how it is cut.
 
 ### External Items
 
@@ -123,7 +124,7 @@ repository: mechanical
 | `description`   | Yes                  | One-sentence description of the item.                                       |
 | `repository`    | For designed items and kits | KILOZED repository that is the design authority, and that holds the item's [bill of materials](bills-of-materials.md) where it has one. |
 | `pcb`           | For `pcba`           | Part number of the bare PCB.                                                |
-| `sources`       | For `purchased`      | Approved sources, each with `manufacturer` and `mpn`.                       |
+| `sources`       | For `purchased`      | Approved sources, each with `manufacturer` and `mpn`, and optional `notes`. |
 | `superseded_by` | Optional             | Part number of the replacement item.                                        |
 | `notes`         | Optional             | Additional information.                                                     |
 

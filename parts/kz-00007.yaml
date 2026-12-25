@@ -1,0 +1,6 @@
+number: KZ-00007
+name: PCB, ZX-Wespi video carrier
+category: pcb
+status: development
+description: Bare printed circuit board of the carrier that connects a ZX-Wespi video module to a VGA socket.
+repository: zx-wespi
