@@ -74,6 +74,10 @@ Format directories are created only when they contain files.
 - The KiCad version used is stated in the repository `README.md`.
 - Fabrication outputs are generated from the KiCad project and stored in `fabrication/`.
 - Every KiCad project uses the `IPN`, `Manufacturer`, and `MPN` symbol fields, and exports its PCBA bill of materials to `bom/`, as defined in [Bills of Materials](bills-of-materials.md).
+- The first released revision of a PCB, and of each PCBA, requires a test build: a board made from the published fabrication files, assembled from the published bill of materials, tested for its function in the product, and fit-checked with the parts it mates with, such as its enclosure and cables.
+  - A board made from earlier fabrication files counts only if its copper, solder mask, drill, and board outline files are identical to the published ones. Only silkscreen differences are allowed.
+  - Each PCBA is tested as fitted, so differently populated PCBAs of the same PCB each need their own test build. The test build of any one of them also counts for the PCB.
+  - The test build is recorded in the repository `CHANGELOG.md`, stating the boards and fabrication files used.
 
 ## Third-Party Files
 
