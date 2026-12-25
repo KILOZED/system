@@ -12,6 +12,7 @@ All notable changes to the KILOZED system repository are documented in this file
 - Validation script and workflow for the part registry and configuration manifests.
 - `zeddy-font` listed as a supporting repository and as the source of lettering on KILOZED parts.
 - Test print and fit check required for a part's first released revision.
+- Test build required for the first released revision of a PCB and of each PCBA.
 - Bills of materials: one CSV format, as exported by KiCad, for PCBAs, assemblies, kits, and products, with validation for the system and design repositories.
 - KiCad symbol fields `IPN`, `Manufacturer`, and `MPN`, and the command that exports a PCBA bill of materials.
 - Every item that is picked, packed, or fitted by hand receives a part number, including electronic components.
