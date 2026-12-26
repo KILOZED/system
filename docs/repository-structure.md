@@ -23,6 +23,7 @@ system/
 │   ├── design-repository-conventions.md
 │   ├── part-numbering.md
 │   ├── product-architecture.md
+│   ├── production-testing.md
 │   ├── release-process.md
 │   ├── repository-structure.md
 │   └── revision-policy.md
@@ -93,6 +94,7 @@ Configuration identifiers are defined in [Product Architecture](product-architec
 | `design-repository-conventions.md` | Conventions common to all design repositories. |
 | `part-numbering.md` | Project-wide engineering part numbering conventions. |
 | `product-architecture.md` | Product family, subsystem boundaries, and design ownership. |
+| `production-testing.md` | Testing of every unit supplied assembled or programmed. |
 | `release-process.md` | Procedures for establishing and publishing system-level releases. Planned. |
 | `repository-structure.md` | Repository organization and directory conventions. |
 | `revision-policy.md` | Engineering revision and product release identification. |

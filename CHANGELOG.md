@@ -19,6 +19,8 @@ All notable changes to the KILOZED system repository are documented in this file
 - Commercial SKU scheme (`KZS-NNNNN`), maintained outside this repository and referencing one numbered item each.
 - Part numbers `KZ-00007` to `KZ-00021` for the ZX-Wespi carrier board and its components.
 - Items cut from longer stock, such as pin headers, are numbered by the length fitted.
+- `firmware` category. A programmed part is an assembly of its blank device and its firmware, whose bill of materials states the firmware revision. Firmware developed by others is maintained in a KILOZED fork of its upstream repository, and every programmed part is supplied with its firmware's name, revision, license, and source link.
+- Production testing: every unit supplied assembled is tested before it is packed, boards supplied without their module are tested with a reference unit, and every programmed part is checked after programming.
 
 ### Changed
 

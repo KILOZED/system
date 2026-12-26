@@ -16,12 +16,12 @@ Part numbers are defined in [Part Numbering](part-numbering.md). The revisions o
 | `assembly` | Written by hand. Required before the assembly's first released revision. |
 | `kit` | Written by hand. Required before the kit is first supplied. It lists the contents of the kit. |
 | `product` | Written by hand. Required before the product's first release. |
-| `part`, `pcb`, `purchased` | None. |
+| `part`, `pcb`, `purchased`, `firmware` | None. |
 
 ## Principles
 
 - **Single level.** A BOM lists only the direct components of its item. A sub-assembly appears as one line, and its own BOM lists its contents.
-- **No revisions.** BOM lines reference part numbers without revisions. Any released revision of a component is acceptable unless the BOM's item states otherwise. See [Revision Policy](revision-policy.md).
+- **No revisions.** BOM lines reference part numbers without revisions. Any released revision of a component is acceptable unless the BOM's item states otherwise. A programmed part states the revision of its firmware, as defined in the rules below. See [Revision Policy](revision-policy.md).
 - **Part of the design.** A BOM belongs to the revision of its item. It is stored in the item's design repository and tagged with it. Changing a released BOM requires a new revision, or a new part number if interchangeability is broken.
 - **One line per item.** Each part number appears at most once in a BOM, with its total quantity.
 - **Quantities are counts** of the item as its registry record defines it: a pack of inserts registered as one item counts as one. Items consumed by length, mass, or volume receive a unit when the first such item is numbered.
@@ -115,6 +115,7 @@ Grouping by every column means that two symbols with the same `IPN` but differen
 - A PCBA BOM contains exactly one line for the bare PCB named in the PCBA's registry record, with quantity 1. Its other lines are `purchased` or `part` items. It has no builder-supplied lines.
 - Where `Manufacturer` or `MPN` is given for a `purchased` item, the pair must be one of the item's approved sources.
 - `Phantom` is used only in kit BOMs, and only on `pcba` and `assembly` lines.
+- A `firmware` line appears only in an `assembly` BOM, with quantity 1. Its `Description` states the firmware revision, for example `rev A`.
 - A product release requires a BOM for the product and for every PCBA and assembly in its configuration manifest, and every line of those BOMs must appear in the manifest.
 
 ## Validation

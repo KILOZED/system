@@ -25,10 +25,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 NUMBER = re.compile(r"^KZ-\d{5}$")
 REVISION = re.compile(r"^[A-HJ-NPRT-WY]+$")
+FIRMWARE_REVISION = re.compile(r"\brev [A-HJ-NPRT-WY]+\b")
 RELEASE = re.compile(r"^(?P<config>[a-z]+)-v\d+\.\d+$")
 
-CATEGORIES = {"part", "pcb", "pcba", "assembly", "purchased", "kit", "product"}
-DESIGNED = {"part", "pcb", "pcba", "assembly", "product"}
+CATEGORIES = {"part", "pcb", "pcba", "assembly", "purchased", "firmware", "kit", "product"}
+DESIGNED = {"part", "pcb", "pcba", "assembly", "firmware", "product"}
 NEEDS_REPOSITORY = DESIGNED | {"kit"}
 HAS_BOM = {"pcba", "assembly", "kit", "product"}
 STATUSES = {"development", "active", "obsolete"}
@@ -97,7 +98,7 @@ def check_parts():
 
         repository = record.get("repository")
         if category in NEEDS_REPOSITORY and repository is None:
-            error(path, "designed items and kits require 'repository'")
+            error(path, "designed items, firmware and kits require 'repository'")
         if repository is not None and repository not in REPOSITORIES:
             error(path, f"unknown repository {repository!r}")
 
@@ -319,6 +320,14 @@ def check_boms(parts, root, repository):
                         error(path, f"{where}: the bare PCB must have quantity 1")
                 elif kind not in ("purchased", "part"):
                     error(path, f"{where}: {item} is a {kind}; a PCBA contains its PCB and purchased or part items")
+
+            if kind == "firmware":
+                if category != "assembly":
+                    error(path, f"{where}: {item} is firmware; it is listed only in assembly BOMs")
+                if quantity != "1":
+                    error(path, f"{where}: firmware must have quantity 1")
+                if not FIRMWARE_REVISION.search(line.get("Description", "")):
+                    error(path, f"{where}: the Description of {item} must state its revision, for example 'rev A'")
 
             if phantom:
                 if category != "kit":

@@ -11,6 +11,7 @@ System architecture, engineering standards, subsystem integration, and product c
 - [Configuration Manifests](docs/configuration-manifests.md)
 - [Bills of Materials](docs/bills-of-materials.md)
 - [Design Repository Conventions](docs/design-repository-conventions.md)
+- [Production Testing](docs/production-testing.md)
 
 ## Product Family
 

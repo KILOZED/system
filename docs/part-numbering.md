@@ -34,6 +34,7 @@ Every part number is assigned one category. The category is recorded in the regi
 | `pcba`      | Printed circuit board assembly: a bare PCB with components fitted.                          |
 | `assembly`  | Assembly of other numbered items, including cable assemblies and the keyboard assembly.     |
 | `purchased` | Commercially available item, such as a key switch, keycap, threaded insert, or fastener.    |
+| `firmware`  | Firmware image programmed into a device, such as the video firmware of the ZX-Wespi module. |
 | `kit`       | Set of numbered items supplied together for assembly by the recipient.                      |
 | `product`   | Top-level assembly of a complete product, such as KILOZED (Classic).                        |
 
@@ -64,6 +65,16 @@ Purchased items receive KZ part numbers. The part number identifies the item's r
 - Components with the same form, fit, and function share one part number across all boards and products, such as every 10 kΩ resistor of the same size, tolerance, and power rating.
 - In KiCad schematics, the part number is carried in the symbol's `IPN` field, as defined in [Bills of Materials](bills-of-materials.md).
 - An item cut from longer stock, such as a pin header broken from a breakaway strip, is numbered by the length fitted, so that bills of materials count whole items. Its approved source names the stock it is cut from, with a note on how it is cut.
+
+### Firmware and Programmed Parts
+
+Firmware receives a part number of category `firmware`. A device programmed with firmware differs in function from the blank device, so the programmed device receives its own part number.
+
+- A programmed part is registered as an `assembly`. Its [bill of materials](bills-of-materials.md) lists the blank device and the firmware, each with quantity 1.
+- The blank device keeps its own part number, usually a `purchased` item, so that blank and programmed stock are counted separately.
+- A firmware record names the KILOZED repository that is its design authority. Its revisions are tagged there, as defined in the [Revision Policy](revision-policy.md#firmware).
+- Firmware developed by others is maintained in a KILOZED fork of its upstream repository. The fork keeps the exact source of every revision that KILOZED supplies available, as the firmware's license may require, and its README credits the original authors.
+- Every programmed part that KILOZED supplies, alone or within a kit or assembly, is accompanied by the firmware's name, revision, and license, and a link to its source in the design authority repository.
 
 ### External Items
 
@@ -122,7 +133,7 @@ repository: mechanical
 | `category`      | Yes                  | One of the categories defined above.                                        |
 | `status`        | Yes                  | `development`, `active`, or `obsolete`.                                     |
 | `description`   | Yes                  | One-sentence description of the item.                                       |
-| `repository`    | For designed items and kits | KILOZED repository that is the design authority, and that holds the item's [bill of materials](bills-of-materials.md) where it has one. |
+| `repository`    | For designed items, firmware, and kits | KILOZED repository that is the design authority, and that holds the item's [bill of materials](bills-of-materials.md) where it has one. |
 | `pcb`           | For `pcba`           | Part number of the bare PCB.                                                |
 | `sources`       | For `purchased`      | Approved sources, each with `manufacturer` and `mpn`, and optional `notes`. |
 | `superseded_by` | Optional             | Part number of the replacement item.                                        |

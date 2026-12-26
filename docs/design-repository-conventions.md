@@ -78,6 +78,7 @@ Format directories are created only when they contain files.
   - A board made from earlier fabrication files counts only if its copper, solder mask, drill, and board outline files are identical to the published ones. Only silkscreen differences are allowed.
   - Each PCBA is tested as fitted, so differently populated PCBAs of the same PCB each need their own test build. The test build of any one of them also counts for the PCB.
   - The test build is recorded in the repository `CHANGELOG.md`, stating the boards and fabrication files used.
+- Items that KILOZED supplies assembled or programmed have a production test, documented in the design repository as defined in [Production Testing](production-testing.md).
 
 ## Third-Party Files
 
@@ -109,3 +110,4 @@ Copyright 2026 Code Surfer LLC and KILOZED contributors.
 - [Revision Policy](revision-policy.md)
 - [Configuration Manifests](configuration-manifests.md)
 - [Bills of Materials](bills-of-materials.md)
+- [Production Testing](production-testing.md)
