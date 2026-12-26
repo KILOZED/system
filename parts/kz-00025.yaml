@@ -1,0 +1,6 @@
+number: KZ-00025
+name: Module, ESP32, ZX-Wespi video, flashed
+category: assembly
+status: development
+description: ESP32 development board, KZ-00024, flashed with the ZX-Wespi video firmware, KZ-00022.
+repository: zx-wespi-carrier

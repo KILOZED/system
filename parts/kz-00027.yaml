@@ -1,0 +1,6 @@
+number: KZ-00027
+name: Kit, ZX-Wespi carrier, with flashed ESP32
+category: kit
+status: development
+description: Bare board and loose components of the ZX-Wespi carrier, KZ-00008, with both R1 resistors and the flashed ESP32 module, KZ-00025.
+repository: zx-wespi-carrier

@@ -23,6 +23,7 @@ All notable changes to the KILOZED system repository are documented in this file
 - Production testing: every unit supplied assembled is tested before it is packed, boards supplied without their module are tested with a reference unit, and every programmed part is checked after programming.
 - `zx-iot-video`, KILOZED's fork of the ZX Team's ZX-Wespi firmware, as the design authority for the firmware revisions KILOZED supplies.
 - Part numbers `KZ-00022`, the ZX-Wespi video firmware, and `KZ-00023`, the ZX-Wespi carrier kit without an ESP32 module.
+- Part numbers `KZ-00024` to `KZ-00028` for the ESP32 offers of the ZX-Wespi carrier: the blank ESP32 development board, the flashed module, the kits with an unflashed and a flashed module, and the assembled carrier with a flashed module.
 
 ### Changed
 
