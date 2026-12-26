@@ -21,6 +21,7 @@ All notable changes to the KILOZED system repository are documented in this file
 - Items cut from longer stock, such as pin headers, are numbered by the length fitted.
 - `firmware` category. A programmed part is an assembly of its blank device and its firmware, whose bill of materials states the firmware revision. Firmware developed by others is maintained in a KILOZED fork of its upstream repository, and every programmed part is supplied with its firmware's name, revision, license, and source link.
 - Production testing: every unit supplied assembled is tested before it is packed, boards supplied without their module are tested with a reference unit, and every programmed part is checked after programming.
+- `zx-iot-video`, KILOZED's fork of the ZX Team's ZX-Wespi firmware, as the design authority for the firmware revisions KILOZED supplies.
 
 ### Changed
 

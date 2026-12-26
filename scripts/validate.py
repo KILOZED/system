@@ -33,7 +33,7 @@ DESIGNED = {"part", "pcb", "pcba", "assembly", "firmware", "product"}
 NEEDS_REPOSITORY = DESIGNED | {"kit"}
 HAS_BOM = {"pcba", "assembly", "kit", "product"}
 STATUSES = {"development", "active", "obsolete"}
-REPOSITORIES = {"system", "mechanical", "keyboard", "zx-wespi-carrier", "sram"}
+REPOSITORIES = {"system", "mechanical", "keyboard", "zx-wespi-carrier", "sram", "zx-iot-video"}
 CONFIGURATIONS = {"classic", "enhanced"}
 
 PART_REQUIRED = {"number", "name", "category", "status", "description"}
