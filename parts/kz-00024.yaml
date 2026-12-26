@@ -1,0 +1,9 @@
+number: KZ-00024
+name: Module, ESP32 development board, 30-pin
+category: purchased
+status: active
+description: ESP32-WROOM-32 development board with 4 MB flash, in the 30-pin DevKit V1 layout with two rows of 15 pins 25.4 mm apart, supplied blank.
+sources:
+  - manufacturer: AITRIP
+    mpn: "15363"
+    notes: Amazon ASIN B08D5ZD528, pack of 3. Micro-USB, CP2102 USB-serial bridge. The listing does not state the pin count or the correct flash size, so each batch is checked for 30 pins, 25.4 mm row spacing, and 4 MB flash.

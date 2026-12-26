@@ -1,7 +1,7 @@
 number: KZ-00022
 name: Firmware, ZX-Wespi video
 category: firmware
-status: development
+status: active
 description: Firmware of the ZX-Wespi video module, developed by the ZX Team, that provides VGA video and a WLAN tape file server for the ZX81.
 repository: zx-iot-video
-notes: Upstream holmatic/zx-iot-video, licensed under GPL-3.0. Revision A is to adopt upstream release v0.6.3.
+notes: Upstream holmatic/zx-iot-video, licensed under GPL-3.0. Revision A, tag kz-00022-a, adopts upstream release v0.6.3.
