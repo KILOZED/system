@@ -4,6 +4,8 @@
 
 This document defines conventions common to all KILOZED design repositories: `mechanical`, `keyboard`, `zx-wespi-carrier`, and `sram`. Each repository documents its specific structure in `docs/repository-structure.md`.
 
+Firmware forks, such as `zx-iot-video`, are not design repositories and keep their upstream content, as defined in [Repository Structure](repository-structure.md#firmware-repositories).
+
 ## Required Files
 
 | File | Content |

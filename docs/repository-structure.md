@@ -53,6 +53,18 @@ Component designs are maintained in independent design repositories within the K
 
 Authoritative component design files remain in their originating repositories.
 
+## Firmware Repositories
+
+Firmware developed by others is maintained in a KILOZED fork of its upstream repository, as defined in [Part Numbering](part-numbering.md#firmware-and-programmed-parts). A fork is the design authority for the firmware revisions KILOZED supplies.
+
+| Repository | Upstream | Description |
+|---|---|---|
+| `KILOZED/zx-iot-video` | [`holmatic/zx-iot-video`](https://github.com/holmatic/zx-iot-video) | Firmware of the ZX-Wespi video module, by the ZX Team. |
+
+- The fork keeps the upstream content unchanged. KILOZED adds only revision tags and their GitHub releases, as defined in the [Revision Policy](revision-policy.md#firmware).
+- The fork keeps the upstream license and README, and is not subject to the [Design Repository Conventions](design-repository-conventions.md).
+- Issues are disabled on the fork, so that questions about the firmware go to its authors.
+
 ## Supporting Repositories
 
 Supporting repositories are outside the hardware configuration baseline. They do not receive part numbers and are not referenced by configuration manifests.

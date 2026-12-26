@@ -30,6 +30,7 @@ Classic and Enhanced are distinct product configurations, not successive revisio
 | `keyboard` | Keyboard PCB designs, electrical interconnections, keyboard assembly documentation, and compatibility specifications. |
 | `zx-wespi-carrier` | Carrier board for the ZX-Wespi video module, and associated documentation. |
 | `sram` | SRAM expansion board designs and associated documentation. |
+| `zx-iot-video` | Firmware revisions of the ZX-Wespi video module supplied by KILOZED. A fork of the ZX Team's repository. |
 
 The `system` repository is the system-level design authority. Each component or subsystem repository is the design authority for the designs it maintains.
 
