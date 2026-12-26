@@ -42,6 +42,15 @@ kz-NNNNN-R
 - Files within the repository keep stable working filenames across revisions, so that assemblies and references remain valid. Their revision is identified by the Git tag.
 - Files distributed outside the repository, such as release packages and downloads, are named with the part number and revision, for example `kz-00003-b.step`.
 
+## Firmware
+
+A firmware revision is established by a tag in its design authority repository, like that of any other item.
+
+- The tagged commit contains the firmware source. The binary image that is programmed is published with the tag's GitHub release, so that the tag of a fork can stay on the upstream commit it adopts.
+- In a fork of firmware developed by others, each revision tag is placed on the commit of the upstream release it adopts, and the release notes name that upstream version.
+- A firmware change that is interchangeable in every existing use is a new revision. A change that is not, such as a change to the hardware it requires or the interfaces it presents, requires a new part number.
+- A programmed part states the firmware revision it carries, as the exception to revision-free bills of materials defined in [Bills of Materials](bills-of-materials.md#rules). A new firmware revision therefore requires a new revision of every programmed part that adopts it.
+
 ## Assemblies and Bills of Materials
 
 [Bills of materials](bills-of-materials.md) reference part numbers without revisions. Any released revision of a part is acceptable within an assembly unless the assembly states otherwise. A component revision therefore does not by itself require an assembly revision.
@@ -55,6 +64,7 @@ KILOZED-designed fabricated parts and PCBs carry their part number and revision 
 - Markings are placed on a surface that is not visible in normal use.
 - Updating the marking is part of each revision.
 - Parts in development may be marked with the part number only.
+- Programmed parts are marked with their part number and revision, for example with a label, because a programmed device cannot be told apart from a blank one by eye.
 
 ## Product Releases
 
@@ -85,4 +95,5 @@ The release package includes the exported files, bill of materials, and license.
 - [Configuration Manifests](configuration-manifests.md)
 - [Bills of Materials](bills-of-materials.md)
 - [Product Architecture](product-architecture.md)
+- [Production Testing](production-testing.md)
 - [Repository Structure](repository-structure.md)
