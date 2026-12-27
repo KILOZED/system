@@ -35,6 +35,7 @@ Every part number is assigned one category. The category is recorded in the regi
 | `assembly`  | Assembly of other numbered items, including cable assemblies and the keyboard assembly.     |
 | `purchased` | Commercially available item, such as a key switch, keycap, threaded insert, or fastener.    |
 | `firmware`  | Firmware image programmed into a device, such as the video firmware of the ZX-Wespi module. |
+| `document`  | Document supplied with an item, printed or as a file, such as an assembly guide or a user manual. |
 | `kit`       | Set of numbered items supplied together for assembly by the recipient.                      |
 | `product`   | Top-level assembly of a complete product, such as KILOZED (Classic).                        |
 
@@ -75,6 +76,22 @@ Firmware receives a part number of category `firmware`. A device programmed with
 - A firmware record names the KILOZED repository that is its design authority. Its revisions are tagged there, as defined in the [Revision Policy](revision-policy.md#firmware).
 - Firmware developed by others is maintained in a KILOZED fork of its upstream repository. The fork keeps the exact source of every revision that KILOZED supplies available, as the firmware's license may require, and its README credits the original authors.
 - Every programmed part that KILOZED supplies, alone or within a kit or assembly, is accompanied by the firmware's name, revision, and license, and a link to its source in the design authority repository.
+  - The revision is given on the part's label, as defined in the [Revision Policy](revision-policy.md#part-marking).
+  - The name, license, and source link are given in the user manual of the item the part is supplied with, so that a new firmware revision does not require a new revision of the manual.
+  - The label also carries a link to a page that gives this information, so that a part supplied on its own, or separated from its manual, is covered.
+
+### Documents
+
+A document that KILOZED supplies with an item, such as an assembly guide or a user manual, receives a part number of category `document`.
+
+Engineering records of an item, such as its bill of materials, schematic, drawings, and fabrication files, are part of that item's revision and receive no part number of their own.
+
+- A document is numbered on its own, not under the item it describes, so that one document can serve several kits and be revised without revising them.
+- Each document has one purpose. An assembly guide explains how to build an item, and a user manual how to fit and use it, so that an item supplied assembled is packed with its user manual alone.
+- A list of a kit's contents is a page of the kit's assembly guide, not a separate document.
+- Each language is a separate part number, because printed copies in different languages are stocked and packed as different items. A translation is registered when work on it starts, and its record names the part number of the document it translates in `notes`.
+- A document record names the design repository that holds its source. Its revisions are tagged there, as defined in the [Revision Policy](revision-policy.md#documents).
+- A printed document packed with a kit is listed in the kit's [bill of materials](bills-of-materials.md).
 
 ### External Items
 
@@ -133,7 +150,7 @@ repository: mechanical
 | `category`      | Yes                  | One of the categories defined above.                                        |
 | `status`        | Yes                  | `development`, `active`, or `obsolete`.                                     |
 | `description`   | Yes                  | One-sentence description of the item.                                       |
-| `repository`    | For designed items, firmware, and kits | KILOZED repository that is the design authority, and that holds the item's [bill of materials](bills-of-materials.md) where it has one. |
+| `repository`    | For designed items, firmware, documents, and kits | KILOZED repository that is the design authority, and that holds the item's [bill of materials](bills-of-materials.md) where it has one. |
 | `pcb`           | For `pcba`           | Part number of the bare PCB.                                                |
 | `sources`       | For `purchased`      | Approved sources, each with `manufacturer` and `mpn`, and optional `notes`. |
 | `superseded_by` | Optional             | Part number of the replacement item.                                        |

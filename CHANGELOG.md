@@ -24,6 +24,10 @@ All notable changes to the KILOZED system repository are documented in this file
 - `zx-iot-video`, KILOZED's fork of the ZX Team's ZX-Wespi firmware, as the design authority for the firmware revisions KILOZED supplies.
 - Part numbers `KZ-00022`, the ZX-Wespi video firmware, and `KZ-00023`, the ZX-Wespi carrier kit without an ESP32 module.
 - Part numbers `KZ-00024` to `KZ-00028` for the ESP32 offers of the ZX-Wespi carrier: the blank ESP32 development board, the flashed module, the kits with an unflashed and a flashed module, and the assembled carrier with a flashed module.
+- `document` category for documents supplied with an item, such as assembly guides and user manuals. Each language is a separate part number, and every page carries the part number, revision, and date. A document's source and PDF are kept in its design repository, and its first released revision requires a test build that follows only the document. Engineering records such as bills of materials remain part of their item's revision.
+- A kit's list of contents is a page of its assembly guide, generated from the kit's bill of materials.
+- A programmed part's label states the firmware revision and links to its firmware information. The firmware's name, license, and source link are given in the user manual.
+- Part number `KZ-00029`, the English assembly guide of the ZX-Wespi carrier kits.
 
 ### Changed
 

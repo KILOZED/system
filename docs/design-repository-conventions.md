@@ -43,7 +43,7 @@ Contribution guidelines, code of conduct, and issue and pull request templates a
 | `stl/` | STL models for additive manufacturing. |
 | `3mf/` | 3MF models. Print-ready 3MF files are slicer projects including recommended print settings. |
 | `fabrication/` | PCB fabrication and assembly outputs: Gerber, drill, and placement files, and any manufacturer-specific BOM derived from `bom/`. |
-| `pdf/` | Schematics and drawings in PDF. |
+| `pdf/` | Schematics, drawings, and documents in PDF. |
 | `bom/` | Bills of materials of PCBAs, assemblies, kits, and products, as defined in [Bills of Materials](bills-of-materials.md). |
 
 Format directories are created only when they contain files.
@@ -82,9 +82,21 @@ Format directories are created only when they contain files.
   - The test build is recorded in the repository `CHANGELOG.md`, stating the boards and fabrication files used.
 - Items that KILOZED supplies assembled or programmed have a production test, documented in the design repository as defined in [Production Testing](production-testing.md).
 
+## Documents
+
+- A document's source, including its text and the photographs and pictures it uses, is stored in `docs/`, in a directory named after the document, for example `docs/assembly-guide/`.
+- The script that builds it is stored in `tools/`.
+- The PDF is exported to `pdf/`, named after the part number, for example `pdf/kz-00029.pdf`, and committed with its source like any other export.
+- Pictures that the build renders from models or designs in the same commit are intermediate files and need not be committed.
+- The list of a kit's contents in an assembly guide is generated from the kit's bill of materials in the same commit, so that the two cannot disagree.
+- PDFs are reduced in size before they are committed, without making their pictures hard to read.
+- Each released revision's PDF is also published with the tag's GitHub release, named with the part number and revision, for example `kz-00029-a.pdf`.
+- The first released revision of a document requires a test build: an item built from the published bill of materials by following only the published document. The test build is recorded in the repository `CHANGELOG.md`.
+- The first released revision of a translation requires a review against the revision it translates, by a reader fluent in its language. The review is recorded in the repository `CHANGELOG.md`.
+
 ## Third-Party Files
 
-Third-party files, such as manufacturer models of purchased parts, are committed only when their license permits redistribution. Otherwise they are referenced by manufacturer, manufacturer part number, and source URL.
+Third-party files, such as manufacturer models of purchased parts, are committed only when their license permits redistribution. The same applies to pictures rendered from them and published in documents. Otherwise they are referenced by manufacturer, manufacturer part number, and source URL.
 
 ## Large Files
 

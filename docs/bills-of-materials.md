@@ -16,7 +16,7 @@ Part numbers are defined in [Part Numbering](part-numbering.md). The revisions o
 | `assembly` | Written by hand. Required before the assembly's first released revision. |
 | `kit` | Written by hand. Required before the kit is first supplied. It lists the contents of the kit. |
 | `product` | Written by hand. Required before the product's first release. |
-| `part`, `pcb`, `purchased`, `firmware` | None. |
+| `part`, `pcb`, `purchased`, `firmware`, `document` | None. |
 
 ## Principles
 
