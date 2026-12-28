@@ -51,6 +51,15 @@ A firmware revision is established by a tag in its design authority repository, 
 - A firmware change that is interchangeable in every existing use is a new revision. A change that is not, such as a change to the hardware it requires or the interfaces it presents, requires a new part number.
 - A programmed part states the firmware revision it carries, as the exception to revision-free bills of materials defined in [Bills of Materials](bills-of-materials.md#rules). A new firmware revision therefore requires a new revision of every programmed part that adopts it.
 
+## Documents
+
+A document revision is established by a tag in the design repository that holds its source, like that of any other item.
+
+- Drafts carry no revision. They are marked `Draft` with their date.
+- Any change to a released document, including a correction, requires a new revision.
+- A document's revisions are independent of the revisions of the items it describes. Each revision states which items and revisions it covers.
+- A translation is revised independently of the document it translates. Each revision of a translation states the revision of the document it was translated from.
+
 ## Assemblies and Bills of Materials
 
 [Bills of materials](bills-of-materials.md) reference part numbers without revisions. Any released revision of a part is acceptable within an assembly unless the assembly states otherwise. A component revision therefore does not by itself require an assembly revision.
@@ -64,7 +73,8 @@ KILOZED-designed fabricated parts and PCBs carry their part number and revision 
 - Markings are placed on a surface that is not visible in normal use.
 - Updating the marking is part of each revision.
 - Parts in development may be marked with the part number only.
-- Programmed parts are marked with their part number and revision, for example with a label, because a programmed device cannot be told apart from a blank one by eye.
+- Programmed parts are marked with their part number and revision, for example with a label, because a programmed device cannot be told apart from a blank one by eye. The label also states the firmware's part number and revision, and carries the link to its firmware information defined in [Part Numbering](part-numbering.md#firmware-and-programmed-parts).
+- Documents carry their part number, revision, and date on every page, for example `KZ-00029 rev A, 2027-01-15`. Drafts carry the part number, `Draft`, and the date. The first page also names the items and revisions the document covers.
 
 ## Product Releases
 
