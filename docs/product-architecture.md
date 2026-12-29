@@ -21,6 +21,14 @@ Enhanced extends the original concept with a larger enclosure and expanded keybo
 
 Classic and Enhanced are distinct product configurations, not successive revisions of the same product. Each maintains its own engineering baseline, compatibility requirements, and release history.
 
+### Design Scope
+
+KILOZED keeps its current design. Its revisions correct defects and improve fit, printing, and assembly; they do not add features.
+
+New features, such as support for the ZXpand or other expansion devices, are considered for KILOZED E. Suggestions for them are collected as input to its design requirements.
+
+The ZXpand cannot be fitted to KILOZED: the shape of the case and the position of the VGA port do not allow it. Whether KILOZED E accepts the ZXpand or provides its functions internally has not been decided.
+
 ## Design Repositories
 
 | Repository | Design Responsibility |
