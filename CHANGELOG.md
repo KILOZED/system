@@ -32,6 +32,7 @@ All notable changes to the KILOZED system repository are documented in this file
 
 ### Changed
 
+- Design scope: the ZXpand cannot be fitted directly to KILOZED, and a bus extender card that connects it and other expansion devices outside the case will be published as open-source hardware.
 - Kits name the repository that holds their bill of materials.
 - `KZ-00008` is described as the assembled carrier, with a note that kits list it as a phantom line and contain its components loose. The carrier kits, `KZ-00023`, `KZ-00026`, and `KZ-00027`, are described as its components supplied loose, and each states that both R1 resistors are in every kit.
 - The `zx-wespi` design repository is named `zx-wespi-carrier`, as it holds a carrier board for the ZX-Wespi module.
