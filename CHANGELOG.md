@@ -36,5 +36,5 @@ All notable changes to the KILOZED system repository are documented in this file
 
 ### Fixed
 
-- `KZ-00011` requires a socket at least 8.43 mm tall, so that the fitted ZX-Wespi module clears `KZ-00012`. Its approved source is the Sullins `PPPC151LFBN-RC`; the low-profile Oupiin `2042-1X15G00SA`, 5.70 mm tall, is no longer approved.
+- `KZ-00011` requires a socket at least 8.43 mm tall, so that the fitted ZX-Wespi module, which rests on top of `KZ-00012`, is fully seated in its sockets. Its approved source is the Sullins `PPPC151LFBN-RC`; the low-profile Oupiin `2042-1X15G00SA`, 5.70 mm tall, is no longer approved.
 - `KZ-00009` is limited to 10.9 mm in height, mounted upright, so that it fits beneath the fitted ZX-Wespi module. Its pitch, not its diameter, constrains the part.
