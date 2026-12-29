@@ -25,7 +25,7 @@ Classic and Enhanced are distinct product configurations, not successive revisio
 
 KILOZED keeps its current design. Its revisions correct defects and improve fit, printing, and assembly; they do not add features.
 
-New features, such as support for the ZXpand or other expansion devices, are considered for KILOZED E. Suggestions for them are collected as input to its design requirements.
+New features, such as support for the ZXpand or other expansion devices, are considered for KILOZED E. Suggestions for them are collected in [Ideas for KILOZED E](https://github.com/KILOZED/mechanical/issues/8) as input to its design requirements.
 
 The ZXpand cannot be fitted to KILOZED: the shape of the case and the position of the VGA port do not allow it. Whether KILOZED E accepts the ZXpand or provides its functions internally has not been decided.
 
