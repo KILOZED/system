@@ -2,5 +2,6 @@ number: KZ-00026
 name: Kit, ZX-Wespi carrier, with unflashed ESP32
 category: kit
 status: development
-description: Bare board and loose components of the ZX-Wespi carrier, KZ-00008, with both R1 resistors and a blank ESP32 development board, KZ-00024, for the builder to flash.
+description: The components of the assembled ZX-Wespi carrier, KZ-00008, including its bare board, supplied loose for the builder to fit, with both R1 resistors and a blank ESP32 development board, KZ-00024, for the builder to flash.
 repository: zx-wespi-carrier
+notes: Includes both R1 resistors, as described for KZ-00023. The builder fits one. No interface cable until its design is settled.
