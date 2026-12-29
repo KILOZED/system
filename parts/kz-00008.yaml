@@ -2,6 +2,7 @@ number: KZ-00008
 name: PCBA, ZX-Wespi carrier
 category: pcba
 status: development
-description: Populated ZX-Wespi carrier board.
+description: ZX-Wespi carrier board with all its components soldered in, including the 1.5 kohm R1, and no ESP32 module.
 repository: zx-wespi-carrier
 pcb: KZ-00007
+notes: Supplied assembled on its own. Kits list it as a phantom line, so they contain its components loose, not the assembled board. KZ-00028 adds the flashed ESP32 module.
