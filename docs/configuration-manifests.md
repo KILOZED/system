@@ -15,7 +15,7 @@ The manifest pins each item to a revision. Under the [Revision Policy](revision-
 | File | Product |
 | --- | --- |
 | `classic.yaml` | KILOZED (Classic). |
-| `enhanced.yaml` | KILOZED E (Enhanced). Created when Enhanced designs exist. |
+| `enhanced.yaml` | KILOZED-E (Enhanced). Created when Enhanced designs exist. |
 
 ## Format
 

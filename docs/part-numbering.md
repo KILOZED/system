@@ -110,7 +110,7 @@ KZS-NNNNN
 - Each SKU supplies exactly one numbered item, in a stated quantity: usually a `kit` or `product`, or a single item sold on its own, such as a spare `part` or a pack of a `purchased` item.
 - An SKU may add variant attributes that do not affect form, fit, or function, such as colour. Any difference in form, fit, or function requires its own part number, never only an SKU variant.
 - SKUs carry no revision. The revision supplied is recorded per shipment by the inventory, from the stock that is shipped.
-- SKUs, prices, and stock are maintained in Code Surfer's inventory system, not in this repository. Public SKU names use the product names `KILOZED` and `KILOZED E`.
+- SKUs, prices, and stock are maintained in Code Surfer's inventory system, not in this repository. Public SKU names use the product names `KILOZED` and `KILOZED-E`.
 
 ### New Part Number or New Revision
 

@@ -9,7 +9,7 @@ This document defines the product family, subsystem boundaries, design ownership
 | Commercial Name | Internal Designation | Configuration Identifier | Development Status |
 |---|---|---|---|
 | KILOZED | Classic | `classic` | Active development |
-| KILOZED E | Enhanced | `enhanced` | Planned |
+| KILOZED-E | Enhanced | `enhanced` | Planned |
 
 ### Classic
 
@@ -25,9 +25,9 @@ Classic and Enhanced are distinct product configurations, not successive revisio
 
 KILOZED keeps its current design. Its revisions correct defects and improve fit, printing, and assembly; they do not add features.
 
-New features, such as support for the ZXpand or other expansion devices, are considered for KILOZED E. Suggestions for them are collected in [Ideas for KILOZED E](https://github.com/KILOZED/mechanical/issues/8) as input to its design requirements.
+New features, such as support for the ZXpand or other expansion devices, are considered for KILOZED-E. Suggestions for them are collected in [Ideas for KILOZED-E](https://github.com/KILOZED/mechanical/issues/8) as input to its design requirements.
 
-The ZXpand cannot be fitted to KILOZED: the shape of the case and the position of the VGA port do not allow it. Whether KILOZED E accepts the ZXpand or provides its functions internally has not been decided.
+The ZXpand cannot be fitted directly to KILOZED: the shape of the case and the position of the VGA port do not allow it. A bus extender card, now a prototype, will connect the ZXpand and other expansion devices outside the case, with KILOZED and the ZX-Wespi carrier unchanged. It will be published as open-source hardware, so that anyone can reach the expansion bus to experiment with accessories and new designs. Whether KILOZED-E accepts the ZXpand or provides its functions internally has not been decided.
 
 ## Design Repositories
 
@@ -89,7 +89,7 @@ The system repository integrates independently maintained design repositories th
 The configuration manifests are maintained under `configurations/`:
 
 - `classic.yaml` — KILOZED product configuration.
-- `enhanced.yaml` — KILOZED E product configuration.
+- `enhanced.yaml` — KILOZED-E product configuration.
 
 Each revision is established by an immutable Git tag in the responsible design repository. A configuration manifest therefore identifies the exact source and exported files of every item in a product configuration. See [Configuration Manifests](configuration-manifests.md).
 
