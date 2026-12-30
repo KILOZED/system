@@ -18,7 +18,7 @@ System architecture, engineering standards, subsystem integration, and product c
 | Product   | Designation | Description                                            | Status             |
 | --------- | ----------- | ------------------------------------------------------ | ------------------ |
 | KILOZED   | Classic     | Preserves the original ZX81 / TS-1000 keyboard layout. | Active development |
-| KILOZED E | Enhanced    | Larger enclosure with an expanded keyboard layout.     | Planned            |
+| KILOZED-E | Enhanced    | Larger enclosure with an expanded keyboard layout.     | Planned            |
 
 Classic and Enhanced are distinct products with independent engineering baselines. See [Product Architecture](docs/product-architecture.md).
 

@@ -82,7 +82,7 @@ The `configurations/` directory contains machine-readable YAML manifests definin
 | File | Description |
 |---|---|
 | `classic.yaml` | KILOZED (Classic) product configuration. |
-| `enhanced.yaml` | KILOZED E (Enhanced) product configuration. Created when Enhanced designs exist. |
+| `enhanced.yaml` | KILOZED-E (Enhanced) product configuration. Created when Enhanced designs exist. |
 
 Configuration identifiers are defined in [Product Architecture](product-architecture.md). Shared components may be referenced by multiple configurations without duplicating their design files.
 
