@@ -29,9 +29,12 @@ All notable changes to the KILOZED system repository are documented in this file
 - A programmed part's label states the firmware revision and links to its firmware information. The firmware's name, license, and source link are given in the user manual.
 - Part number `KZ-00029`, the English assembly guide of the ZX-Wespi carrier kits.
 - Design scope in the product architecture: KILOZED keeps its current design, new features such as ZXpand support are considered for KILOZED-E and collected in the pinned [Ideas for KILOZED-E](https://github.com/KILOZED/mechanical/issues/8) issue, and the ZXpand cannot be fitted to KILOZED.
+- Incoming inspection: every unit of a purchased item that can have hidden faults, such as an ESP32 development board, is inspected on receipt and enters available stock only after it passes.
+- `esp32-tool` listed as a supporting repository.
 
 ### Changed
 
+- `KZ-00024` lists the 5-pack of its approved source, AITRIP `15363`, and notes that boards sold under this part number can differ.
 - The enhanced product is spelled KILOZED-E, with a hyphen.
 - Design scope: the ZXpand cannot be fitted directly to KILOZED, and a bus extender card that connects it and other expansion devices outside the case will be published as open-source hardware.
 - Kits name the repository that holds their bill of materials.

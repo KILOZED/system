@@ -72,6 +72,7 @@ Supporting repositories are outside the hardware configuration baseline. They do
 | Repository | Description | License |
 |---|---|---|
 | `KILOZED/.github` | Organization profile and shared community files. | — |
+| `KILOZED/esp32-tool` | Web pages that test ESP32 boards and flash them with the ZX-Wespi video firmware. | MIT |
 | `KILOZED/landing-page` | Project website. Private. | — |
 | `KILOZED/zeddy-font` | Zeddy, a pixel-exact font based on the ZX81 character set. Source of the glyph data for lettering on KILOZED parts. | SIL OFL 1.1 (fonts and glyph data), MIT (scripts) |
 
@@ -106,7 +107,7 @@ Configuration identifiers are defined in [Product Architecture](product-architec
 | `design-repository-conventions.md` | Conventions common to all design repositories. |
 | `part-numbering.md` | Project-wide engineering part numbering conventions. |
 | `product-architecture.md` | Product family, subsystem boundaries, and design ownership. |
-| `production-testing.md` | Testing of every unit supplied assembled or programmed. |
+| `production-testing.md` | Testing of every unit supplied assembled or programmed, and incoming inspection of purchased items. |
 | `release-process.md` | Procedures for establishing and publishing system-level releases. Planned. |
 | `repository-structure.md` | Repository organization and directory conventions. |
 | `revision-policy.md` | Engineering revision and product release identification. |
