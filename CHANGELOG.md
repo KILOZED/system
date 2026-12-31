@@ -33,6 +33,7 @@ All notable changes to the KILOZED system repository are documented in this file
 
 ### Changed
 
+- `KZ-00024` lists the 5-pack of its approved source, AITRIP `15363`, and notes that boards sold under this part number can differ.
 - The enhanced product is spelled KILOZED-E, with a hyphen.
 - Design scope: the ZXpand cannot be fitted directly to KILOZED, and a bus extender card that connects it and other expansion devices outside the case will be published as open-source hardware.
 - Kits name the repository that holds their bill of materials.

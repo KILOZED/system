@@ -6,4 +6,4 @@ description: ESP32-WROOM-32 development board with 4 MB flash, in the 30-pin Dev
 sources:
   - manufacturer: AITRIP
     mpn: "15363"
-    notes: Amazon ASIN B08D5ZD528, pack of 3. Micro-USB, CP2102 USB-serial bridge. The listing does not state the pin count or the correct flash size, so each batch is checked for 30 pins, 25.4 mm row spacing, and 4 MB flash.
+    notes: Amazon ASIN B08D5ZD528, pack of 3, and B0BK13HWBJ, pack of 5. Micro-USB, CP2102 USB-serial bridge. Boards sold under this part number can differ in appearance and flash chip, and the listings do not reliably state the pin count or flash size, so each batch is checked for 30 pins, 25.4 mm row spacing, and 4 MB flash.
