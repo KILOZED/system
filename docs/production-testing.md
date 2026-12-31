@@ -26,7 +26,7 @@ Some purchased items can have faults or differences that are not visible, or tha
 - A unit enters available stock only after it has passed. Until then, it is kept apart and is not used or supplied.
 - A unit that fails is marked as a reject and is never used or supplied.
 - The inspection confirms that the unit meets its part registry record. A unit from a source that the record does not list is not accepted until that source is approved.
-- The inspection leaves the unit in the condition its part registry record states, for example blank.
+- The inspection leaves the unit in the condition its part registry record states, for example blank, unless the unit is programmed in the same run.
 - An incoming inspection does not replace the production test of an item made from the unit.
 
 Simple components, such as resistors, capacitors, and connectors, have no incoming inspection of each unit.
