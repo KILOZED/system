@@ -1,0 +1,9 @@
+number: KZ-00038
+name: Header, JST XH, 1x03, centre pin removed, 2.50 mm, vertical
+category: purchased
+status: active
+description: JST XH series shrouded header, 3 positions, 2.50 mm pitch, vertical through-hole, with the centre pin removed.
+sources:
+  - manufacturer: JST
+    mpn: B3B-XH-A(LF)(SN)
+    notes: Supplied with three pins. The centre pin is pulled out before the header enters stock.

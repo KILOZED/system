@@ -1,0 +1,7 @@
+number: KZ-00031
+name: Cable assembly, ZX-Wespi carrier to motherboard
+category: assembly
+status: development
+description: Four-wire cable, 265 mm, that connects J4 of the ZX-Wespi carrier to the two headers fitted to a ZX81 or TS-1000 motherboard in place of the RF modulator and the EAR jack.
+repository: zx-wespi-carrier
+notes: The same cable fits the ZX81 Issue One, the ZX81 Issue Three, and the TS-1000. The motherboard headers are KZ-00037 and KZ-00038.

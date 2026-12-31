@@ -4,4 +4,4 @@ category: kit
 status: development
 description: The components of the assembled ZX-Wespi carrier, KZ-00008, including its bare board, supplied loose for the builder to fit, with both R1 resistors and without an ESP32 module.
 repository: zx-wespi-carrier
-notes: Includes the 1.5 kohm R1, KZ-00013, for use inside the ZX81 or KILOZED, and the 75 ohm R1, KZ-00020, for use as an external monitor interface. Both are in every kit, and the builder fits one. No interface cable until its design is settled.
+notes: Includes the 1.5 kohm R1, KZ-00013, for use inside the ZX81 or KILOZED, and the 75 ohm R1, KZ-00020, for use as an external monitor interface. Both are in every kit, and the builder fits one. Includes the assembled interface cable, KZ-00031, and the two motherboard headers, KZ-00037 and KZ-00038.

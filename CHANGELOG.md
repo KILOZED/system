@@ -31,6 +31,7 @@ All notable changes to the KILOZED system repository are documented in this file
 - Design scope in the product architecture: KILOZED keeps its current design, new features such as ZXpand support are considered for KILOZED-E and collected in the pinned [Ideas for KILOZED-E](https://github.com/KILOZED/mechanical/issues/8) issue, and the ZXpand cannot be fitted to KILOZED.
 - Incoming inspection: every unit of a purchased item that can have hidden faults, such as an ESP32 development board, is inspected on receipt and enters available stock only after it passes.
 - `esp32-tool` listed as a supporting repository.
+- Part numbers `KZ-00031` to `KZ-00039` for the interface cable of the ZX-Wespi carrier, its components, the two motherboard headers, and the assembled carrier supplied with the cable. The kits and assembled carriers include the cable and the headers. `KZ-00030` is reserved for the feet.
 
 ### Changed
 
