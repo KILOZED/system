@@ -1,0 +1,10 @@
+number: KZ-00040
+name: Insert, threaded, heat-set, M3 x 5.7 mm
+category: purchased
+status: active
+description: Brass threaded insert, M3, 5.7 mm long, set into printed plastic with heat.
+sources:
+  - manufacturer: ruthex
+    mpn: GE-M3x57-001
+    notes: Pack of 100, sold as RX-M3x5.7. Amazon ASIN B08BCRZZS3. Counted as single inserts.
+notes: Six per keyboard bezel, KZ-00004, in the 4.1 mm holes on its bottom.

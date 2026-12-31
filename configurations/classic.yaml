@@ -16,3 +16,4 @@ items:
   - number: KZ-00006  # Badge, Classic
     revision: development
   - number: KZ-00030  # Foot, rubber
+  - number: KZ-00040  # Insert, threaded, M3
