@@ -129,7 +129,7 @@ system/parts/
 
 - Each part number has one YAML record, named after the part number in lowercase.
 - A part number is assigned when its record is merged into the `main` branch of the system repository. Numbers proposed on other branches are provisional and are renumbered if a conflicting number is merged first.
-- The next number is the highest assigned number plus one. Gaps are not filled.
+- The next number is the highest assigned number plus one. Gaps are not filled, except by the item a number was reserved for. A reservation is recorded in `CHANGELOG.md`.
 - Records are never deleted. Obsolete or superseded items retain their record with an updated status.
 
 ### Record Format
