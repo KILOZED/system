@@ -1,0 +1,9 @@
+number: KZ-00036
+name: Cable, ribbon, 4-conductor, 26 AWG, 265 mm
+category: purchased
+status: active
+description: Piece of ribbon cable, 265 mm long, with four stranded 26 AWG conductors at 1.27 mm pitch, coloured brown, red, orange, and yellow.
+sources:
+  - manufacturer: 3M
+    mpn: 3811/10 300
+    notes: 10-conductor colour-coded ribbon cable, cut to 265 mm. The brown, red, orange, and yellow conductors are peeled off as one piece. Each 265 mm makes one piece.

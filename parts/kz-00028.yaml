@@ -2,5 +2,5 @@ number: KZ-00028
 name: Assembly, ZX-Wespi carrier, with flashed ESP32
 category: assembly
 status: development
-description: Assembled ZX-Wespi carrier, KZ-00008, with the flashed ESP32 module, KZ-00025, fitted in J1 and J2.
+description: Assembled ZX-Wespi carrier, KZ-00008, with the flashed ESP32 module, KZ-00025, fitted in J1 and J2, and with its interface cable, KZ-00031, and the two motherboard headers, KZ-00037 and KZ-00038.
 repository: zx-wespi-carrier

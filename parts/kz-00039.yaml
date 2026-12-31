@@ -1,0 +1,7 @@
+number: KZ-00039
+name: Assembly, ZX-Wespi carrier, with interface cable
+category: assembly
+status: development
+description: Assembled ZX-Wespi carrier, KZ-00008, without an ESP32 module, with its interface cable, KZ-00031, and the two motherboard headers, KZ-00037 and KZ-00038.
+repository: zx-wespi-carrier
+notes: The motherboard headers are supplied loose, for fitting to the motherboard. KZ-00028 adds the flashed ESP32 module.

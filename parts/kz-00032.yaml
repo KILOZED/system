@@ -1,0 +1,8 @@
+number: KZ-00032
+name: Housing, JST XH, 1x04, 2.50 mm
+category: purchased
+status: active
+description: JST XH series crimp housing, 4 positions, 2.50 mm pitch.
+sources:
+  - manufacturer: JST
+    mpn: XHP-4
