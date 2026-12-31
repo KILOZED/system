@@ -72,6 +72,7 @@ Supporting repositories are outside the hardware configuration baseline. They do
 | Repository | Description | License |
 |---|---|---|
 | `KILOZED/.github` | Organization profile and shared community files. | — |
+| `KILOZED/esp32-tool` | Web pages that test ESP32 boards and flash them with the ZX-Wespi video firmware. | MIT |
 | `KILOZED/landing-page` | Project website. Private. | — |
 | `KILOZED/zeddy-font` | Zeddy, a pixel-exact font based on the ZX81 character set. Source of the glyph data for lettering on KILOZED parts. | SIL OFL 1.1 (fonts and glyph data), MIT (scripts) |
 
