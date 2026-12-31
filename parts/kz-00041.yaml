@@ -1,0 +1,10 @@
+number: KZ-00041
+name: Screw, machine, M3 x 10 mm, thin flat head, Phillips, black
+category: purchased
+status: active
+description: M3 x 0.5 machine screw, 10 mm long, with a thin Phillips head that is flat on top and underneath, not countersunk, and a black oxide finish.
+sources:
+  - manufacturer: HEXPHANT
+    mpn: "BKOCMJS6#M3-0.5*10"
+    notes: Pack of 50. Amazon ASIN B0FP8YZ7QF. Counted as single screws. The listing says flat head, which often means a countersunk screw. A countersunk screw does not suit the flat recesses in the case.
+notes: Six per case, KZ-00003. They pass through the bottom of the case and the keyboard circuit board into the threaded inserts, KZ-00040, in the keyboard bezel. No washers.

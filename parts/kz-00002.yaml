@@ -2,6 +2,6 @@ number: KZ-00002
 name: Assembly, mechanical, Classic
 category: assembly
 status: development
-description: Mechanical assembly of the case, keyboard bezel, top hatch, badge, four rubber feet, KZ-00030, and six threaded inserts, KZ-00040.
+description: Mechanical assembly of the case, keyboard bezel, top hatch, badge, four rubber feet, KZ-00030, six threaded inserts, KZ-00040, and six keyboard screws, KZ-00041.
 repository: mechanical
-notes: The threaded inserts are set into the keyboard bezel. Any screws are added to its bill of materials when they receive part numbers.
+notes: The threaded inserts are set into the keyboard bezel. The keyboard screws hold the bezel and the keyboard to the case. The motherboard screws are added to its bill of materials when they receive a part number.

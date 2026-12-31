@@ -17,3 +17,4 @@ items:
     revision: development
   - number: KZ-00030  # Foot, rubber
   - number: KZ-00040  # Insert, threaded, M3
+  - number: KZ-00041  # Screw, M3 x 10 mm
